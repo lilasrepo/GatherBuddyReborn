@@ -1655,8 +1655,17 @@ public class VendorNavigator
 
     private void StopPathing()
     {
-        if (VNavmesh.Path.IsRunning())
-            VNavmesh.Path.Stop();
+        // porting-note(api13): on game exit vnavmesh unloads before GatherBuddyReborn, so this IPC throws
+        // IpcNotReadyError from Dispose -> VendorPurchaseManager.Stop, aborting the rest of Dispose (4 leaked hooks).
+        try
+        {
+            if (VNavmesh.Path.IsRunning())
+                VNavmesh.Path.Stop();
+        }
+        catch (Exception e)
+        {
+            GatherBuddy.Log.Debug($"vnavmesh unavailable while stopping vendor pathing: {e.Message}");
+        }
 
         _landingWaypointCount     = 0;
         _pathUsesCombinedApproach = false;
