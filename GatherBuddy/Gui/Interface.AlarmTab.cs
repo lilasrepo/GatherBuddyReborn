@@ -170,19 +170,19 @@ public partial class Interface
         var       enabled = alarm.Enabled;
 
         ImGui.TableNextColumn();
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), IconButtonSize, "Delete this Alarm...", false, true))
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), IconButtonSize, TcLoc.T("Delete this Alarm..."), false, true))
             _plugin.AlarmManager.DeleteAlarm(group, alarmIdx--);
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(SetInputWidth);
         var name = alarm.Name;
         if (ImGui.InputTextWithHint("##name", CheckUnnamed(string.Empty), ref name, 64))
             _plugin.AlarmManager.ChangeAlarmName(group, alarmIdx, name);
-        ImGuiUtil.HoverTooltip("Names are optional and can be used in the alarm message that is printed to chat.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Names are optional and can be used in the alarm message that is printed to chat."));
 
         ImGui.TableNextColumn();
         if (ImGui.Checkbox("##Enabled", ref enabled) && enabled != alarm.Enabled)
             _plugin.AlarmManager.ToggleAlarm(group, alarmIdx);
-        ImGuiUtil.HoverTooltip("Enable this Alarm.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Enable this Alarm."));
 
         ImGui.TableNextColumn();
         if (_alarmCache.ItemCombo.Draw(alarm.Item.InternalLocationId - 1, out var newIdx))
@@ -207,13 +207,13 @@ public partial class Interface
             _alarmCache.ChangedSecondOffset = 0;
         }
 
-        ImGuiUtil.HoverTooltip("Trigger this alarm this many seconds before the item in question is next available.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Trigger this alarm this many seconds before the item in question is next available."));
 
         ImGui.TableNextColumn();
         var printMessage = alarm.PrintMessage;
         if (ImGui.Checkbox("##PrintMessage", ref printMessage))
             _plugin.AlarmManager.ChangeAlarmMessage(group, alarmIdx, printMessage);
-        ImGuiUtil.HoverTooltip("Print a chat message when this alarm is triggered.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Print a chat message when this alarm is triggered."));
 
         ImGui.TableNextColumn();
         var idx = alarm.SoundId.ToIdx();
@@ -223,7 +223,7 @@ public partial class Interface
             _plugin.AlarmManager.ChangeAlarmSound(group, alarmIdx, AlarmCache.SoundIds[idx]);
             AlarmManager.PreviewAlarm(AlarmCache.SoundIds[idx]);
         }
-        ImGuiUtil.HoverTooltip("Play this sound effect when this alarm is triggered.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Play this sound effect when this alarm is triggered."));
 
         ImGui.TableNextColumn();
         if (DrawLocationInput(alarm.Item, alarm.PreferLocation, out var newLocation))
@@ -236,7 +236,7 @@ public partial class Interface
         if (time.Start > now)
             ImGuiUtil.DrawTextButton(TimeInterval.DurationString(time.Start, now, false), size, ColorId.WarningBg.Value());
         else
-            ImGuiUtil.DrawTextButton("Currently Triggered", size, ColorId.ChangedLocationBg.Value());
+            ImGuiUtil.DrawTextButton(TcLoc.L("Currently Triggered"), size, ColorId.ChangedLocationBg.Value());
     }
 
     private void DrawGroupData(AlarmGroup group, int idx)
@@ -249,10 +249,10 @@ public partial class Interface
                 out var newDesc, ref _alarmCache.EditGroupDesc, IconButtonSize, 2 * SetInputWidth, 128))
             _plugin.AlarmManager.ChangeGroupDescription(idx, newDesc);
         var enabled = group.Enabled;
-        if (ImGui.Checkbox("Enabled", ref enabled) && enabled != group.Enabled)
+        if (ImGui.Checkbox(TcLoc.L("Enabled"), ref enabled) && enabled != group.Enabled)
             _plugin.AlarmManager.ToggleGroup(idx);
         ImGuiUtil.HoverTooltip(
-            "Enable this alarm group. Only those alarms in the group that are enabled themselves will be counted as active.");
+            TcLoc.T("Enable this alarm group. Only those alarms in the group that are enabled themselves will be counted as active."));
     }
 
     private void DrawToggleAll(AlarmGroup group)
@@ -262,7 +262,7 @@ public partial class Interface
         ImGui.TableNextColumn();
         var allEnabled = group.Alarms.All(a => a.Enabled);
         var ret        = ImGui.Checkbox("##allEnabled", ref allEnabled);
-        ImGuiUtil.HoverTooltip("Enable all disabled alarms, or disable all alarms.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Enable all disabled alarms, or disable all alarms."));
 
         if (!ret)
             return;
@@ -289,7 +289,7 @@ public partial class Interface
 
         using var id = ImRaii.PushId(-1);
         ImGui.TableNextColumn();
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), IconButtonSize, "Add new Alarm...", false, true))
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), IconButtonSize, TcLoc.T("Add new Alarm..."), false, true))
             _plugin.AlarmManager.AddAlarm(group, _alarmCache.CreateAlarm());
         ImGui.TableNextColumn();
         ImGui.SetNextItemWidth(SetInputWidth);
@@ -322,7 +322,7 @@ public partial class Interface
 
     private void DrawAlarmGroupHeaderLine()
     {
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), IconButtonSize, "Copy current Alarm Group to clipboard.",
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), IconButtonSize, TcLoc.T("Copy current Alarm Group to clipboard."),
                 _alarmCache.Selector.Current == null, true))
         {
             var group = _alarmCache.Selector.Current!;
@@ -339,7 +339,7 @@ public partial class Interface
             }
         }
 
-        if (ImGuiUtil.DrawDisabledButton("Create Preset", Vector2.Zero, "Create a new Gather Window Preset from this alarm group.",
+        if (ImGuiUtil.DrawDisabledButton(TcLoc.L("Create Preset"), Vector2.Zero, TcLoc.T("Create a new Gather Window Preset from this alarm group."),
                 _alarmCache.Selector.Current == null))
         {
             var preset = new GatherWindowPreset(_alarmCache.Selector.Current!);
@@ -348,16 +348,16 @@ public partial class Interface
 
         ImGui.SameLine();
 
-        ImGuiComponents.HelpMarker("Use /gather alarm to gather the last item alarm triggered.\n"
-          + "Use /gatherfish alarm to gather the last fish alarm triggered.");
+        ImGuiComponents.HelpMarker(TcLoc.T("Use /gather alarm to gather the last item alarm triggered.\n"
+          + "Use /gatherfish alarm to gather the last fish alarm triggered."));
     }
 
     private void DrawAlarmTab()
     {
         using var id  = ImRaii.PushId("Alarms");
-        using var tab = ImRaii.TabItem("Alarms");
-        ImGuiUtil.HoverTooltip("Do you often find yourself late for a very important date with no time to say hello or goodbye?\n"
-          + "Set up your very own alarm clock. Viera might even be able to wear it around their neck.");
+        using var tab = ImRaii.TabItem(TcLoc.L("Alarms"));
+        ImGuiUtil.HoverTooltip(TcLoc.T("Do you often find yourself late for a very important date with no time to say hello or goodbye?\n"
+          + "Set up your very own alarm clock. Viera might even be able to wear it around their neck."));
         if (!tab)
             return;
 

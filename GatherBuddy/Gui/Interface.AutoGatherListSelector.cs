@@ -93,11 +93,11 @@ public partial class Interface
             ImGui.Spacing();
             ImGui.Separator();
             ImGui.Spacing();
-            ImGui.TextUnformatted("Needs manual acquisition");
+            ImGui.TextUnformatted(TcLoc.T("Needs manual acquisition"));
             DrawBaitNameList(_baitBuyListResultPopup.SkippedBaitNames);
             ImGui.Spacing();
 
-            if (ImGui.Button("Close", new Vector2(100f * ImGuiHelpers.GlobalScale, 0f)))
+            if (ImGui.Button(TcLoc.L("Close"), new Vector2(100f * ImGuiHelpers.GlobalScale, 0f)))
                 _baitBuyListResultPopup = null;
 
             ImGui.End();
@@ -197,7 +197,7 @@ public partial class Interface
         private void AddListButton(Vector2 size)
         {
             const string newListName = "newListName";
-            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, "Create a new auto-gather list.", false, true))
+            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), size, TcLoc.T("Create a new auto-gather list."), false, true))
                 ImGui.OpenPopup(newListName);
 
             string name = string.Empty;
@@ -211,7 +211,7 @@ public partial class Interface
         private void ImportFromClipboardButton(Vector2 size)
         {
             const string importName = "importListName";
-            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clipboard.ToIconString(), size, "Import an auto-gather list from clipboard.", false, true))
+            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Clipboard.ToIconString(), size, TcLoc.T("Import an auto-gather list from clipboard."), false, true))
                 ImGui.OpenPopup(importName);
 
             string name = string.Empty;
@@ -229,25 +229,25 @@ public partial class Interface
 
         private void MoveUpContext(FileSystem<AutoGatherList>.Leaf leaf)
         {
-            if (ImGui.MenuItem("Move Up"))
+            if (ImGui.MenuItem(TcLoc.L("Move Up")))
                 _plugin.AutoGatherListsManager.MoveListUp(leaf);
         }
 
         private void MoveDownContext(FileSystem<AutoGatherList>.Leaf leaf)
         {
-            if (ImGui.MenuItem("Move Down"))
+            if (ImGui.MenuItem(TcLoc.L("Move Down")))
                 _plugin.AutoGatherListsManager.MoveListDown(leaf);
         }
 
         private void DeleteListContext(FileSystem<AutoGatherList>.Leaf leaf)
         {
-            if (ImGui.MenuItem("Delete List"))
+            if (ImGui.MenuItem(TcLoc.L("Delete List")))
                 _plugin.AutoGatherListsManager.DeleteList(leaf.Value);
         }
 
         private void DuplicateListContext(FileSystem<AutoGatherList>.Leaf leaf)
         {
-            if (ImGui.MenuItem("Duplicate List"))
+            if (ImGui.MenuItem(TcLoc.L("Duplicate List")))
             {
                 var clone = leaf.Value.Clone();
                 clone.Name = $"{leaf.Value.Name} (Copy)";
@@ -258,13 +258,13 @@ public partial class Interface
         private void ToggleListContext(FileSystem<AutoGatherList>.Leaf leaf)
         {
             var list = leaf.Value;
-            if (ImGui.MenuItem(list.Enabled ? "Disable" : "Enable"))
+            if (ImGui.MenuItem(list.Enabled ? TcLoc.L("Disable") : TcLoc.L("Enable")))
                 _plugin.AutoGatherListsManager.ToggleList(list);
         }
 
         private void ExportListContext(FileSystem<AutoGatherList>.Leaf leaf)
         {
-            if (ImGui.MenuItem("Export to Clipboard"))
+            if (ImGui.MenuItem(TcLoc.L("Export to Clipboard")))
             {
                 try
                 {
@@ -287,7 +287,7 @@ public partial class Interface
             var result               = BuildVendorBuyListGenerationResult(leaf.Value, vendorBuyListManager);
             var canOpenMenu          = vendorBuyListManager != null && vendorBuyListWindow != null && result.VendorDataReady && result.AllBaitNames.Count > 0;
 
-            if (!ImGui.BeginMenu("Generate Bait Buy List", canOpenMenu))
+            if (!ImGui.BeginMenu(TcLoc.L("Generate Bait Buy List"), canOpenMenu))
             {
                 if (!canOpenMenu && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 {
@@ -303,10 +303,10 @@ public partial class Interface
                 return;
             }
 
-            if (ImGui.MenuItem("Create New List", string.Empty, false, result.Targets.Count > 0))
+            if (ImGui.MenuItem(TcLoc.L("Create New List"), string.Empty, false, result.Targets.Count > 0))
                 OpenCreateVendorBuyListPopup(leaf.Value, result, vendorBuyListWindow!);
 
-            if (ImGui.BeginMenu("Add to Existing List", result.Targets.Count > 0 && vendorBuyListManager!.Lists.Count > 0))
+            if (ImGui.BeginMenu(TcLoc.L("Add to Existing List"), result.Targets.Count > 0 && vendorBuyListManager!.Lists.Count > 0))
             {
                 foreach (var list in vendorBuyListManager.Lists.OrderByDescending(list => list.CreatedAt))
                 {
@@ -320,7 +320,7 @@ public partial class Interface
             if (result.SkippedBaitNames.Count > 0)
             {
                 ImGui.Separator();
-                if (ImGui.MenuItem("Show Non-Vendor Baits"))
+                if (ImGui.MenuItem(TcLoc.L("Show Non-Vendor Baits")))
                     OpenSkippedBaitPopup(leaf.Value, result);
             }
 
@@ -433,7 +433,7 @@ public partial class Interface
         private void CreateFolderContext(FileSystem<AutoGatherList>.Folder folder)
         {
             const string newFolderName = "newFolderName";
-            if (ImGui.MenuItem("Create Subfolder"))
+            if (ImGui.MenuItem(TcLoc.L("Create Subfolder")))
                 ImGui.OpenPopup(newFolderName);
 
             string name = string.Empty;
@@ -448,7 +448,7 @@ public partial class Interface
             if (folder.IsRoot)
                 return;
 
-            if (ImGui.MenuItem("Delete Folder"))
+            if (ImGui.MenuItem(TcLoc.L("Delete Folder")))
             {
                 _plugin.AutoGatherListsManager.DeleteFolder(folder);
             }

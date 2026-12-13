@@ -126,7 +126,7 @@ public partial class Interface
 
     private void DrawAutoGatherListsLine()
     {
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), IconButtonSize, "Copy current auto-gather list to clipboard.",
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Copy.ToIconString(), IconButtonSize, TcLoc.T("Copy current auto-gather list to clipboard."),
                 _autoGatherListsCache.Selector.Selected == null, true))
         {
             var list = _autoGatherListsCache.Selector.Selected!;
@@ -144,8 +144,8 @@ public partial class Interface
 
         if (GatherBuddy.AutoGather.ArtisanExporter.ArtisanAssemblyEnabled)
         {
-            if (ImGuiUtil.DrawDisabledButton("Import From Artisan", Vector2.Zero,
-                    "Import your lists from Artisan into GBR\nBrings up a dropdown to select which list to import.\nA new list will be created in GBR when you click on the name of the list in the dropdown.",
+            if (ImGuiUtil.DrawDisabledButton(TcLoc.L("Import From Artisan"), Vector2.Zero,
+                    TcLoc.T("Import your lists from Artisan into GBR\nBrings up a dropdown to select which list to import.\nA new list will be created in GBR when you click on the name of the list in the dropdown."),
                     !GatherBuddy.AutoGather.ArtisanExporter.ArtisanAssemblyEnabled))
             {
                 ImGui.OpenPopup($"artisanImport");
@@ -173,7 +173,7 @@ public partial class Interface
                             GatherBuddy.AutoGather.ArtisanExporter.StartArtisanImport(kvp);
                         }
 
-                        ImGuiUtil.HoverTooltip($"{kvp.Value} ({kvp.Key})\n(Click to import to new auto-gather list)");
+                        ImGuiUtil.HoverTooltip(TcLoc.T($"{kvp.Value} ({kvp.Key})\n(Click to import to new auto-gather list)"));
                     }
                 }
 
@@ -182,7 +182,7 @@ public partial class Interface
             }
         }
 
-        if (ImGuiUtil.DrawDisabledButton("Import from TeamCraft", Vector2.Zero, "Populate list from clipboard contents (TeamCraft format)",
+        if (ImGuiUtil.DrawDisabledButton(TcLoc.L("Import from TeamCraft"), Vector2.Zero, TcLoc.T("Populate list from clipboard contents (TeamCraft format)"),
                 _autoGatherListsCache.Selector.Selected == null))
         {
             var clipboardText = ImGuiUtil.GetClipboardText();
@@ -257,7 +257,7 @@ public partial class Interface
 
 
         ImGuiEx.InfoMarker(agHelpText,                    null, FontAwesomeIcon.InfoCircle.ToIconString(), false);
-        ImGuiEx.InfoMarker("Auto-Gather Support Discord", null, FontAwesomeIcon.Comments.ToIconString(),   false);
+        ImGuiEx.InfoMarker(TcLoc.T("Auto-Gather Support Discord"), null, FontAwesomeIcon.Comments.ToIconString(),   false);
         if (ImGuiEx.HoveredAndClicked())
         {
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
@@ -278,18 +278,18 @@ public partial class Interface
             _plugin.AutoGatherListsManager.ChangeDescription(list, newDesc);
 
         var tmp = list.Enabled;
-        if (ImGui.Checkbox("Enabled##list", ref tmp) && tmp != list.Enabled)
+        if (ImGui.Checkbox(TcLoc.L("Enabled##list"), ref tmp) && tmp != list.Enabled)
             _plugin.AutoGatherListsManager.ToggleList(list);
 
         ImGui.SameLine();
-        ImGuiUtil.Checkbox("Fallback##list",
-            "Items from fallback lists won't be auto-gathered.\n"
+        ImGuiUtil.Checkbox(TcLoc.L("Fallback##list"),
+            TcLoc.T("Items from fallback lists won't be auto-gathered.\n"
           + "But if a node doesn't contain any items from regular lists or if you gathered enough of them,\n"
-          + "items from fallback lists would be gathered instead if they could be found in that node.",
+          + "items from fallback lists would be gathered instead if they could be found in that node."),
             list.Fallback, (v) => _plugin.AutoGatherListsManager.SetFallback(list, v));
         ImGui.SameLine();
-        ImGuiUtil.Checkbox("Remove Completed##list",
-            "Automatically remove enabled items from this list once your inventory reaches the configured quantity for them.",
+        ImGuiUtil.Checkbox(TcLoc.L("Remove Completed##list"),
+            TcLoc.T("Automatically remove enabled items from this list once your inventory reaches the configured quantity for them."),
             list.RemoveCompletedItems, (v) => _plugin.AutoGatherListsManager.SetRemoveCompletedItems(list, v));
         if (!ReferenceEquals(_autoGatherListsCache.ItemFilterList, list))
         {
@@ -299,10 +299,10 @@ public partial class Interface
 
         var itemFilter = _autoGatherListsCache.ItemFilter;
         ImGui.SetNextItemWidth(130f * Scale);
-        if (ImGui.InputTextWithHint("##autoGatherItemFilter", "Search items...", ref itemFilter, 128))
+        if (ImGui.InputTextWithHint("##autoGatherItemFilter", TcLoc.T("Search items..."), ref itemFilter, 128))
             _autoGatherListsCache.ItemFilter = itemFilter;
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip("Filter items by name. Reordering is disabled while a search is active.");
+            ImGui.SetTooltip(TcLoc.T("Filter items by name. Reordering is disabled while a search is active."));
 
         var filterKeywords = _autoGatherListsCache.ItemFilter.Split(' ', StringSplitOptions.RemoveEmptyEntries)
             .Select(keyword => keyword.Trim())
@@ -329,7 +329,7 @@ public partial class Interface
             _plugin.AutoGatherListsManager.ChangeEnabled(list, visibleItems, false);
 
         ImGui.SameLine();
-        ImGui.Text($"{visibleItems.Count} / {list.Items.Count} Items in List");
+        ImGui.Text(TcLoc.T($"{visibleItems.Count} / {list.Items.Count} Items in List"));
         ImGui.NewLine();
         ImGui.SetCursorPosX(ImGui.GetCursorPosX() - ImGui.GetStyle().ItemInnerSpacing.X);
         using var box = ImRaii.ListBox("##gatherWindowList", new Vector2(-1.5f * ImGui.GetStyle().ItemSpacing.X, -1));
@@ -347,7 +347,7 @@ public partial class Interface
             var       item  = list.Items[i];
             using var id    = ImRaii.PushId((int)item.ItemId);
             using var group = ImRaii.Group();
-            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), IconButtonSize, "Delete this item from the list", false,
+            if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Trash.ToIconString(), IconButtonSize, TcLoc.T("Delete this item from the list"), false,
                     true))
                 deleteIndex = i;
             ImGui.SameLine();
@@ -364,7 +364,7 @@ public partial class Interface
             }
 
             ImGui.SameLine();
-            ImGui.Text("Inventory: ");
+            ImGui.Text(TcLoc.T("Inventory: "));
             var invTotal = item.GetTotalCount(list.UsesRetainerInventory);
             ImGui.SameLine(0f, ImGui.CalcTextSize($"0000 / ").X - ImGui.CalcTextSize($"{invTotal} / ").X);
             ImGui.Text($"{invTotal} / ");
@@ -404,7 +404,7 @@ public partial class Interface
         }
 
         if (visibleItemIndices.Count == 0)
-            ImGui.TextDisabled("No matching items.");
+            ImGui.TextDisabled(TcLoc.T("No matching items."));
 
         if (deleteIndex >= 0)
             _plugin.AutoGatherListsManager.RemoveItem(list, deleteIndex);
@@ -412,7 +412,7 @@ public partial class Interface
         if (changeIndex >= 0)
             _plugin.AutoGatherListsManager.ChangeItem(list, gatherables[changeItemIndex], changeIndex);
 
-        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), IconButtonSize, "Add this item at the end of the list", false,
+        if (ImGuiUtil.DrawDisabledButton(FontAwesomeIcon.Plus.ToIconString(), IconButtonSize, TcLoc.T("Add this item at the end of the list"), false,
                 true))
             _plugin.AutoGatherListsManager.AddItem(list, gatherables[_autoGatherListsCache.NewGatherableIdx]);
 
@@ -423,7 +423,7 @@ public partial class Interface
             foreach (var i in list.Items)
                 _plugin.AutoGatherListsManager.ChangeEnabled(list, i, allEnabled);
         }
-        ImGuiUtil.HoverTooltip((allEnabled ? "Disable" : "Enable" ) + " all items in the list");
+        ImGuiUtil.HoverTooltip((allEnabled ? "Disable" : "Enable" ) + TcLoc.T(" all items in the list"));
 
         ImGui.SameLine();
         if (selector.Draw(_autoGatherListsCache.NewGatherableIdx, out var idx))
@@ -475,10 +475,10 @@ public partial class Interface
     private void DrawAutoGatherTab()
     {
         using var id  = ImRaii.PushId("AutoGatherLists");
-        using var tab = ImRaii.TabItem("Auto-Gather");
+        using var tab = ImRaii.TabItem(TcLoc.L("Auto-Gather"));
 
         ImGuiUtil.HoverTooltip(
-            "You read that right! Auto-gather!");
+            TcLoc.T("You read that right! Auto-gather!"));
 
         if (!tab)
             return;

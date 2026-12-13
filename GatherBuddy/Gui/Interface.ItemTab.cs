@@ -204,7 +204,7 @@ public partial class Interface
                     return SetAllOptions(true) || changed;
 
                 if (!all && ImGui.IsItemHovered())
-                    ImGui.SetTooltip("Right-click to clear filters.");
+                    ImGui.SetTooltip(TcLoc.T("Right-click to clear filters."));
 
                 if (!comboOpen)
                     return changed;
@@ -212,7 +212,7 @@ public partial class Interface
                 color.Pop();
 
                 var enableAll = all;
-                if (ImGui.Checkbox("Enable All", ref enableAll))
+                if (ImGui.Checkbox(TcLoc.L("Enable All"), ref enableAll))
                     changed = SetAllOptions(enableAll) || changed;
 
                 foreach (var (key, label) in Options)
@@ -466,7 +466,7 @@ public partial class Interface
                 var aetheryte = item.Uptime.Item1.ClosestAetheryte;
                 if (aetheryte == null)
                 {
-                    ImGui.Text("None");
+                    ImGui.Text(TcLoc.T("None"));
                     return;
                 }
 
@@ -775,9 +775,9 @@ public partial class Interface
     private void DrawItemTab()
     {
         using var id  = ImRaii.PushId("Gatherables");
-        using var tab = ImRaii.TabItem("Gatherables");
-        ImGuiUtil.HoverTooltip("Breaking rocks with a pickaxe or felling trees counts as gathering, why do you ask?\n"
-          + "Find all information about botanist and miner items you could ever need.");
+        using var tab = ImRaii.TabItem(TcLoc.L("Gatherables"));
+        ImGuiUtil.HoverTooltip(TcLoc.T("Breaking rocks with a pickaxe or felling trees counts as gathering, why do you ask?\n"
+          + "Find all information about botanist and miner items you could ever need."));
         if (!tab)
             return;
 

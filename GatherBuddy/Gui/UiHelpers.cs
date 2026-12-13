@@ -90,7 +90,7 @@ public partial class Interface
         using var tt = ImRaii.Tooltip();
 
         if (uptimeDependency)
-            ImUtf8.TextFramed("Uptime Dependency"u8, 0xFF202080);
+            ImUtf8.TextFramed(TcLoc.T8("Uptime Dependency"u8), 0xFF202080);
 
         if (!displayNextWindow)
             return;
@@ -104,7 +104,7 @@ public partial class Interface
         var uptimes   = GatherBuddy.UptimeManager.GetUpcomingUptimes(item, GatherBuddy.Config.UpcomingUptimesCount);
         if (uptimes.Count <= 0)
         {
-            ImUtf8.Text($"{uptime.Start}\n{uptime.End}\n{uptime.DurationString()}\n\nLoading next {GatherBuddy.Config.UpcomingUptimesCount} windows...");
+            ImUtf8.Text(TcLoc.T($"{uptime.Start}\n{uptime.End}\n{uptime.DurationString()}\n\nLoading next {GatherBuddy.Config.UpcomingUptimesCount} windows..."));
             return;
         }
 
@@ -115,11 +115,11 @@ public partial class Interface
         if (!table)
             return;
 
-        ImGui.TableSetupColumn("Day"u8);
-        ImGui.TableSetupColumn("Time"u8);
-        ImGui.TableSetupColumn("Starts in"u8);
-        ImGui.TableSetupColumn("Duration"u8);
-        ImGui.TableSetupColumn("Downtime"u8);
+        ImGui.TableSetupColumn(TcLoc.T8("Day"u8));
+        ImGui.TableSetupColumn(TcLoc.T8("Time"u8));
+        ImGui.TableSetupColumn(TcLoc.T8("Starts in"u8));
+        ImGui.TableSetupColumn(TcLoc.T8("Duration"u8));
+        ImGui.TableSetupColumn(TcLoc.T8("Downtime"u8));
         ImGui.TableHeadersRow();
 
         DateTime? previousStartDate = null;
@@ -146,7 +146,7 @@ public partial class Interface
             }
             else
             {
-                ImUtf8.Text("Active"u8);
+                ImUtf8.Text(TcLoc.T8("Active"u8));
             }
 
             ImGui.TableNextColumn();
@@ -196,7 +196,7 @@ public partial class Interface
 
         ImGuiUtil.HoverTooltip(tooltip);
 
-        if (ImGuiUtil.DrawDisabledButton("Default", Vector2.Zero, defaultValue, defaultValue == oldValue))
+        if (ImGuiUtil.DrawDisabledButton(TcLoc.L("Default"), Vector2.Zero, defaultValue, defaultValue == oldValue))
         {
             setValue(defaultValue);
             GatherBuddy.Config.Save();
@@ -215,11 +215,11 @@ public partial class Interface
         ImGui.SameLine();
         using var style = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, Vector2.Zero);
         ImGui.NewLine();
-        ImUtf8.Text($"{table.CurrentItems} / {table.TotalItems} {name} Visible");
+        ImUtf8.Text(TcLoc.T($"{table.CurrentItems} / {table.TotalItems} {name} Visible"));
         if (table.TotalColumns != table.VisibleColumns)
         {
             ImGui.SameLine(0, 50 * ImGuiHelpers.GlobalScale);
-            ImUtf8.Text($"{table.TotalColumns - table.VisibleColumns} Columns Hidden");
+            ImUtf8.Text(TcLoc.T($"{table.TotalColumns - table.VisibleColumns} Columns Hidden"));
         }
 
         if (typeof(T) == typeof(ExtendedFish))
@@ -227,7 +227,7 @@ public partial class Interface
             if (File.Exists(GatherBuddy.GameData.OverrideFile))
             {
                 ImGui.SameLine(0, 50 * ImGuiHelpers.GlobalScale);
-                if (ImUtf8.SmallButton("Reimport Fish Overrides") && GatherBuddy.GameData.ReimportOverrides())
+                if (ImUtf8.SmallButton(TcLoc.L("Reimport Fish Overrides")) && GatherBuddy.GameData.ReimportOverrides())
                 {
                     GatherBuddy.UptimeManager.ResetModifiedUptimes();
                     foreach (var fish in ExtendedFishList.Where(f => f.Data.HasOverridenData))
@@ -238,7 +238,7 @@ public partial class Interface
             using (var popup = ImUtf8.PopupContextItem("##Context"u8))
             {
                 if (popup)
-                    if (ImUtf8.MenuItem("Move to Backup"u8))
+                    if (ImUtf8.MenuItem(TcLoc.L8("Move to Backup"u8)))
                         try
                         {
                             File.Move(GatherBuddy.GameData.OverrideFile, Path.ChangeExtension(GatherBuddy.GameData.OverrideFile, ".json.bak"),
@@ -253,7 +253,7 @@ public partial class Interface
             if (GatherBuddy.GameData.OverriddenFish > 0)
             {
                 ImGui.SameLine(0, 50 * ImGuiHelpers.GlobalScale);
-                ImUtf8.Text($"{GatherBuddy.GameData.OverriddenFish} Fish Overridden");
+                ImUtf8.Text(TcLoc.T($"{GatherBuddy.GameData.OverriddenFish} Fish Overridden"));
             }
         }
     }
@@ -284,8 +284,8 @@ public partial class Interface
             GatherBuddy.Config.Save();
         }
 
-        ImGuiUtil.HoverTooltip("Click for some help navigating this table.\n"
-          + "Control + Shift + Right-Click to permanently hide this button.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Click for some help navigating this table.\n"
+          + "Control + Shift + Right-Click to permanently hide this button."));
 
         color.Pop();
         var windowSize = new Vector2(1024 * ImGuiHelpers.GlobalScale,
@@ -298,27 +298,27 @@ public partial class Interface
             return;
 
         ImGui.BulletText(
-            "You can use text filters like \"Item Name...\" to only show entries that contain the given string. They are case-insensitive and are not stored for your next session.");
+            TcLoc.T("You can use text filters like \"Item Name...\" to only show entries that contain the given string. They are case-insensitive and are not stored for your next session."));
         ImGui.BulletText(
-            "Text filters also support regular expressions, e.g. \"(blue|green)\" matches all entries that contain either blue or green.");
-        ImGui.BulletText("Button filters like \"Next Uptime\", \"Node Type\" or \"Fish Type\" allow you to filter specific types on click.");
-        ImGui.BulletText("Those filters are stored across sessions. For columns with active filters, the filter buttons are tinted red.");
+            TcLoc.T("Text filters also support regular expressions, e.g. \"(blue|green)\" matches all entries that contain either blue or green."));
+        ImGui.BulletText(TcLoc.T("Button filters like \"Next Uptime\", \"Node Type\" or \"Fish Type\" allow you to filter specific types on click."));
+        ImGui.BulletText(TcLoc.T("Those filters are stored across sessions. For columns with active filters, the filter buttons are tinted red."));
         ImGui.NewLine();
         ImGui.BulletText(
-            "You can click in the blank space of a header to sort the table in this column, ascending or descending. This is signified with a little triangle pointing up or down.");
+            TcLoc.T("You can click in the blank space of a header to sort the table in this column, ascending or descending. This is signified with a little triangle pointing up or down."));
         ImGui.BulletText(
-            "You can right-click in the blank space of a header to open the table context menu, in which you can hide columns you are not interested in.");
+            TcLoc.T("You can right-click in the blank space of a header to open the table context menu, in which you can hide columns you are not interested in."));
         ImGui.BulletText(
-            "You can resize text columns by dragging the small separation markers of the column. It highlights the line in blue. Size is stored across sessions.");
+            TcLoc.T("You can resize text columns by dragging the small separation markers of the column. It highlights the line in blue. Size is stored across sessions."));
         ImGui.BulletText(
-            "You can reorder most columns by left-clicking in the blank space, holding the mouse button and dragging them. Ordering is stored across sessions.");
+            TcLoc.T("You can reorder most columns by left-clicking in the blank space, holding the mouse button and dragging them. Ordering is stored across sessions."));
         ImGui.NewLine();
         ImGui.BulletText(
-            "You can right-click item names and a few other columns (like bait and fishing spot) to open further context menus with object-specific options.");
-        ImGui.BulletText("You can also re-order the tabs themselves, though that is not stored across sessions.");
+            TcLoc.T("You can right-click item names and a few other columns (like bait and fishing spot) to open further context menus with object-specific options."));
+        ImGui.BulletText(TcLoc.T("You can also re-order the tabs themselves, though that is not stored across sessions."));
 
         ImGui.SetCursorPosY(windowSize.Y - ImGui.GetFrameHeight() - ImGui.GetStyle().WindowPadding.Y);
-        if (ImGui.Button("Understood", -Vector2.UnitX))
+        if (ImGui.Button(TcLoc.L("Understood"), -Vector2.UnitX))
             ImGui.CloseCurrentPopup();
     }
 }

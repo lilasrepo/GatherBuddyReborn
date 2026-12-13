@@ -167,9 +167,9 @@ public partial class Interface
     private void DrawWeatherTab()
     {
         using var id  = ImRaii.PushId("Weather");
-        using var tab = ImRaii.TabItem("Weather");
-        ImGuiUtil.HoverTooltip("Yes, 'Gloom' is weather.\n"
-          + "See the weather forecast in all zones for the following days, as well as the last one.");
+        using var tab = ImRaii.TabItem(TcLoc.L("Weather"));
+        ImGuiUtil.HoverTooltip(TcLoc.T("Yes, 'Gloom' is weather.\n"
+          + "See the weather forecast in all zones for the following days, as well as the last one."));
 
         if (!tab)
             return;

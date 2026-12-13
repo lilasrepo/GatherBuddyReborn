@@ -82,7 +82,7 @@ public partial class Interface
         var alarmData = which ? _plugin.AlarmManager.LastItemAlarm : _plugin.AlarmManager.LastFishAlarm;
         if (alarmData == null)
         {
-            ImGuiUtil.DrawDisabledButton(failureText, _headerCache.AlarmButtonSize, "Click to /gather this alarm.", true);
+            ImGuiUtil.DrawDisabledButton(failureText, _headerCache.AlarmButtonSize, TcLoc.T("Click to /gather this alarm."), true);
             return;
         }
 
@@ -121,7 +121,7 @@ public partial class Interface
             using var buttonColor = ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.30f, 0.25f, 0.46f, 1f));
             using var buttonHoveredColor = ImRaii.PushColor(ImGuiCol.ButtonHovered, new Vector4(0.36f, 0.30f, 0.55f, 1f));
             using var buttonActiveColor = ImRaii.PushColor(ImGuiCol.ButtonActive, new Vector4(0.24f, 0.20f, 0.38f, 1f));
-            if (ImGui.Button("Vulcan", new Vector2(vulcanButtonWidth, 0f)))
+            if (ImGui.Button(TcLoc.L("Vulcan"), new Vector2(vulcanButtonWidth, 0f)))
             {
                 if (GatherBuddy.VulcanWindow == null)
                 {
@@ -134,14 +134,14 @@ public partial class Interface
                 }
             }
         }
-        ImGuiUtil.HoverTooltip("Open the Vulcan crafting window.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Open the Vulcan crafting window."));
         ImGui.SameLine();
         {
             using var buttonAlign = ImRaii.PushStyle(ImGuiStyleVar.ButtonTextAlign, new Vector2(0.5f, 0.5f));
             using var buttonColor = ImRaii.PushColor(ImGuiCol.Button, new Vector4(0.23f, 0.37f, 0.52f, 1f));
             using var buttonHoveredColor = ImRaii.PushColor(ImGuiCol.ButtonHovered, new Vector4(0.28f, 0.45f, 0.63f, 1f));
             using var buttonActiveColor = ImRaii.PushColor(ImGuiCol.ButtonActive, new Vector4(0.19f, 0.31f, 0.43f, 1f));
-            if (ImGui.Button("Collectables", new Vector2(collectablesButtonWidth, 0f)))
+            if (ImGui.Button(TcLoc.L("Collectables"), new Vector2(collectablesButtonWidth, 0f)))
             {
                 if (GatherBuddy.CollectablesWindow == null)
                 {
@@ -154,7 +154,7 @@ public partial class Interface
                 }
             }
         }
-        ImGuiUtil.HoverTooltip("Open the collectables window.");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Open the collectables window."));
         ImGui.SameLine();
         _headerCache.AlarmButtonSize = (ImGui.GetContentRegionAvail().X - ItemSpacing.X) / 2 * Vector2.UnitX;
         DrawLastItemAlarm();
@@ -168,12 +168,12 @@ public partial class Interface
         if (ImGui.IsItemHovered())
         {
             using var tt = ImRaii.Tooltip();
-            ImGui.TextUnformatted("If this does not correspond to your in-game Eorzea Time, verify that your windows system time is accurate.");
-            ImGui.TextUnformatted($"Next Aldenard Ocean Routes:");
+            ImGui.TextUnformatted(TcLoc.T("If this does not correspond to your in-game Eorzea Time, verify that your windows system time is accurate."));
+            ImGui.TextUnformatted(TcLoc.T($"Next Aldenard Ocean Routes:"));
             ImGui.BulletText($"{OceanUptime.NextOceanRoute(OceanArea.Aldenard,                              TimeStamp.UtcNow)}");
             ImGui.BulletText($"{OceanUptime.NextOceanRoute(OceanArea.Aldenard,                              TimeStamp.UtcNow.AddHours(2))}");
             ImGui.BulletText($"{OceanUptime.NextOceanRoute(OceanArea.Aldenard,                              TimeStamp.UtcNow.AddHours(4))}");
-            ImGui.TextUnformatted($"Next Othard Ocean Routes:");
+            ImGui.TextUnformatted(TcLoc.T($"Next Othard Ocean Routes:"));
             ImGui.BulletText($"{OceanUptime.NextOceanRoute(OceanArea.Othard, TimeStamp.UtcNow)}");
             ImGui.BulletText($"{OceanUptime.NextOceanRoute(OceanArea.Othard, TimeStamp.UtcNow.AddHours(2))}");
             ImGui.BulletText($"{OceanUptime.NextOceanRoute(OceanArea.Othard, TimeStamp.UtcNow.AddHours(4))}");

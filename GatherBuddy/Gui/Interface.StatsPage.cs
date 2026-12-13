@@ -69,7 +69,7 @@ public partial class Interface
     private void DrawCopier()
     {
         var copyStatsString = GenerateSpotReport();
-        if (ImUtf8.Button($"Copy Fish Stats for {CosmicHandler(_selectedSpot)}"))
+        if (ImUtf8.Button(TcLoc.L($"Copy Fish Stats for {CosmicHandler(_selectedSpot)}")))
             ImUtf8.SetClipboardText(copyStatsString);
 
         ImUtf8.HoverTooltip(copyStatsString);
@@ -252,25 +252,25 @@ public partial class Interface
 
     private void DrawFishingSpotInfo()
     {
-        ImUtf8.Text($"Coordinates: ({_selectedSpot.IntegralXCoord}, {_selectedSpot.IntegralYCoord})");
-        ImUtf8.Text($"Territory: {_selectedSpot.Territory.Name}");
+        ImUtf8.Text(TcLoc.T($"Coordinates: ({_selectedSpot.IntegralXCoord}, {_selectedSpot.IntegralYCoord})"));
+        ImUtf8.Text(TcLoc.T($"Territory: {_selectedSpot.Territory.Name}"));
         ImGui.Separator();
 
         if (_selectedSpot.ClosestAetheryte != null)
-            ImUtf8.Text($"Closest Aetheryte: {_selectedSpot.ClosestAetheryte.Name}");
+            ImUtf8.Text(TcLoc.T($"Closest Aetheryte: {_selectedSpot.ClosestAetheryte.Name}"));
         else
-            ImUtf8.Text("No Aetheryte found nearby.");
+            ImUtf8.Text(TcLoc.T("No Aetheryte found nearby."));
         ImGui.Separator();
 
         if (_selectedSpot.Items.Any())
         {
-            ImUtf8.Text("Available Fish:");
+            ImUtf8.Text(TcLoc.T("Available Fish:"));
             foreach (var fish in _selectedSpot.Items)
                 ImUtf8.Text("- " + fish.Name[GatherBuddy.Language]);
         }
         else
         {
-            ImUtf8.Text("No fish available.");
+            ImUtf8.Text(TcLoc.T("No fish available."));
         }
     }
 
@@ -308,7 +308,7 @@ public partial class Interface
             foreach (var (baitId, entries) in baitGroups)
             {
                 var bait = GatherBuddy.GameData.Bait.GetValueOrDefault(baitId);
-                ImUtf8.BulletText($"Bait: {bait?.Name ?? "Unknown"}");
+                ImUtf8.BulletText(TcLoc.T($"Bait: {bait?.Name ?? "Unknown"}"));
 
                 DrawAmountCaught(entries.Count);
                 DrawCatchPercentage(entries, recordsAtSpot.Count(r => r.BaitId == baitId));
@@ -458,13 +458,13 @@ public partial class Interface
 
     private static void DrawAmountCaught(int count)
     {
-        ImUtf8.Text($"Caught: {count} times");
+        ImUtf8.Text(TcLoc.T($"Caught: {count} times"));
     }
 
     private static void DrawCatchPercentage(List<FishRecord> entries, int baitTotal)
     {
         var percentage = entries.Count / (float)baitTotal * 100f;
-        ImUtf8.Text($"Percent of baited catches: {percentage:F2}");
+        ImUtf8.Text(TcLoc.T($"Percent of baited catches: {percentage:F2}"));
     }
 
     private static void DrawBiteTimeHistogram(List<FishRecord> entries)
@@ -767,8 +767,8 @@ public partial class Interface
 
         _records = _plugin.FishRecorder.Records;
         using var id  = ImUtf8.PushId("Fishing Spots Stats"u8);
-        using var tab = ImUtf8.TabItem("Fishing Spots Stats"u8);
-        ImUtf8.HoverTooltip("Aggregator of Fish Record data in a presentable format"u8);
+        using var tab = ImUtf8.TabItem(TcLoc.L8("Fishing Spots Stats"u8));
+        ImUtf8.HoverTooltip(TcLoc.T8("Aggregator of Fish Record data in a presentable format"u8));
 
         if (!tab)
             return;

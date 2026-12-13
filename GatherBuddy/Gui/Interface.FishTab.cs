@@ -317,7 +317,7 @@ public partial class Interface
                 var aetheryte = item.Uptime.Item1.ClosestAetheryte;
                 if (aetheryte == null)
                 {
-                    ImGui.Text("None");
+                    ImGui.Text(TcLoc.T("None"));
                     return;
                 }
 
@@ -601,10 +601,10 @@ public partial class Interface
     private void DrawFishTab()
     {
         using var id  = ImRaii.PushId("Fish");
-        using var tab = ImRaii.TabItem("Fish");
-        ImGuiUtil.HoverTooltip("There are plenty of fish in the sea. And the air. And the sand. And the lava. And space, for some reason.\n"
+        using var tab = ImRaii.TabItem(TcLoc.L("Fish"));
+        ImGuiUtil.HoverTooltip(TcLoc.T("There are plenty of fish in the sea. And the air. And the sand. And the lava. And space, for some reason.\n"
           + " Gotta catch'em all!\n"
-          + "Enough information about fish to get you started, and for everything else there's TeamCraft!");
+          + "Enough information about fish to get you started, and for everything else there's TeamCraft!"));
         if (!tab)
             return;
 

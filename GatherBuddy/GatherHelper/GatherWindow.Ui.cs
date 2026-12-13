@@ -369,7 +369,7 @@ public class GatherWindow : Window
     {
         var       colorId = GatherBuddy.AutoGather.Enabled ? ColorId.GatherWindowAvailable.Value() : ColorId.GatherWindowText.Value();
         using var color = ImRaii.PushColor(ImGuiCol.Text, colorId);
-        if (ImGui.Selectable($"Auto-Gather: {GatherBuddy.AutoGather.AutoStatus}###toggle-button"))
+        if (ImGui.Selectable(TcLoc.L($"Auto-Gather: {GatherBuddy.AutoGather.AutoStatus}###toggle-button")))
         {
             GatherBuddy.AutoGather.Enabled = !GatherBuddy.AutoGather.Enabled;
         }
@@ -378,9 +378,9 @@ public class GatherWindow : Window
             _plugin.Interface.Toggle();
         }
         color.Pop();
-        ImGuiUtil.HoverTooltip("Click to enable/disable auto-gather. Right click to toggle interface");
+        ImGuiUtil.HoverTooltip(TcLoc.T("Click to enable/disable auto-gather. Right click to toggle interface"));
         if (GatherBuddy.AutoGather.CurrentRequestedTarget is { } target)
-            ImGui.Text($"Target: {target.Name[GatherBuddy.Language]}");
+            ImGui.Text(TcLoc.T($"Target: {target.Name[GatherBuddy.Language]}"));
         using var table = ImRaii.Table("##table", GatherBuddy.Config.ShowGatherWindowTimers ? 2 : 1);
         if (!table)
             return;

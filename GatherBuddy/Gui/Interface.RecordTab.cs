@@ -188,7 +188,7 @@ public partial class Interface
                 base.DrawColumn(record, idx);
                 if (ImGui.GetIO().KeyCtrl && ImGui.IsItemClicked(ImGuiMouseButton.Right))
                     _deleteIdx = idx;
-                ImGuiUtil.HoverTooltip("Hold Control and right-click to delete...");
+                ImGuiUtil.HoverTooltip(TcLoc.T("Hold Control and right-click to delete..."));
             }
         }
 
@@ -217,7 +217,7 @@ public partial class Interface
                     using var tt = ImUtf8.Tooltip();
                     ImUtf8.Text($"{record.TimeStamp}");
                     var et = record.TimeStamp.ConvertToEorzea().RoundToSecond();
-                    ImUtf8.Text($"{et.CurrentHour:D2}:{et.CurrentMinute:D2}:{et.CurrentSecond:D2} ET");
+                    ImUtf8.Text(TcLoc.T($"{et.CurrentHour:D2}:{et.CurrentMinute:D2}:{et.CurrentSecond:D2} ET"));
                 }
             }
         }
@@ -625,7 +625,7 @@ public partial class Interface
     private void DrawRecordTab()
     {
         using var id  = ImUtf8.PushId("Fish Records"u8);
-        using var tab = ImUtf8.TabItem("Fish Records"u8);
+        using var tab = ImUtf8.TabItem(TcLoc.L8("Fish Records"u8));
         ImUtf8.HoverTooltip("The records of my fishing prowess have been greatly exaggerated.\n"u8
           + "Find, cleanup and share all data you have collected while fishing."u8);
         if (!tab)
@@ -640,7 +640,7 @@ public partial class Interface
         else
             ImGuiUtil.DrawTextButton($"{_recordTable.CurrentItems}", textSize, ImGui.GetColorU32(ImGuiCol.Button));
         ImGui.SameLine();
-        if (ImUtf8.Button("Cleanup"u8))
+        if (ImUtf8.Button(TcLoc.L8("Cleanup"u8)))
         {
             _plugin.FishRecorder.RemoveDuplicates();
             _plugin.FishRecorder.RemoveInvalid();
@@ -654,9 +654,9 @@ public partial class Interface
         ImGui.SameLine();
         try
         {
-            if (ImUtf8.Button("Copy to Clipboard"u8))
+            if (ImUtf8.Button(TcLoc.L8("Copy to Clipboard"u8)))
                 ImGui.SetClipboardText(_plugin.FishRecorder.ExportBase64());
-            ImUtf8.HoverTooltip("Export all fish records to your clipboard, to share them with other people. This may be a lot"u8);
+            ImUtf8.HoverTooltip(TcLoc.T8("Export all fish records to your clipboard, to share them with other people. This may be a lot"u8));
         }
         catch
         {
@@ -666,9 +666,9 @@ public partial class Interface
         ImGui.SameLine();
         try
         {
-            if (ImUtf8.Button("Import from Clipboard"u8))
+            if (ImUtf8.Button(TcLoc.L8("Import from Clipboard"u8)))
                 _plugin.FishRecorder.ImportBase64(ImGui.GetClipboardText());
-            ImUtf8.HoverTooltip("Import a set of fish records shared with you from your clipboard. Should automatically skip duplicates."u8);
+            ImUtf8.HoverTooltip(TcLoc.T8("Import a set of fish records shared with you from your clipboard. Should automatically skip duplicates."u8));
         }
         catch
         {
@@ -678,13 +678,13 @@ public partial class Interface
         ImGui.SameLine();
         try
         {
-            if (ImUtf8.Button("Export JSON"u8))
+            if (ImUtf8.Button(TcLoc.L8("Export JSON"u8)))
             {
                 ImGui.OpenPopup(RecordTable.FileNamePopup);
                 WriteJson = true;
             }
 
-            ImUtf8.HoverTooltip("Given a path, export all records as a single JSON file."u8);
+            ImUtf8.HoverTooltip(TcLoc.T8("Given a path, export all records as a single JSON file."u8));
         }
         catch
         {
@@ -694,13 +694,13 @@ public partial class Interface
         ImGui.SameLine();
         try
         {
-            if (ImUtf8.Button("Export TSV"u8))
+            if (ImUtf8.Button(TcLoc.L8("Export TSV"u8)))
             {
                 ImGui.OpenPopup(RecordTable.FileNamePopup);
                 WriteTsv = true;
             }
 
-            ImUtf8.HoverTooltip("Given a path, export all records as a single TSV file."u8);
+            ImUtf8.HoverTooltip(TcLoc.T8("Given a path, export all records as a single TSV file."u8));
         }
         catch
         {
@@ -710,7 +710,7 @@ public partial class Interface
         ImGui.SameLine();
         try
         {
-            if (ImUtf8.Button("Copy Caught Fish JSON"u8))
+            if (ImUtf8.Button(TcLoc.L8("Copy Caught Fish JSON"u8)))
             {
                 var logFish = GatherBuddy.GameData.Fishes.Values.Where(f => f.InLog && f.FishingSpots.Count > 0).ToArray();
                 var ids     = logFish.Where(f => GatherBuddy.FishLog.IsUnlocked(f)).Select(f => f.ItemId).ToArray();

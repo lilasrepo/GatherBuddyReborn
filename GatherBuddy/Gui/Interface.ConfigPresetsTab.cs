@@ -214,9 +214,9 @@ namespace GatherBuddy.Gui
 
         public void DrawConfigPresetsTab()
         {
-            using var tab = ImRaii.TabItem("Config Presets");
+            using var tab = ImRaii.TabItem(TcLoc.L("Config Presets"));
 
-            ImGuiUtil.HoverTooltip("Configure what actions to use with Auto-Gather.");
+            ImGuiUtil.HoverTooltip(TcLoc.T("Configure what actions to use with Auto-Gather."));
 
             if (!tab)
                 return;
@@ -230,7 +230,7 @@ namespace GatherBuddy.Gui
 
         private void DrawConfigPresetHeader()
         {
-            if (ImGui.Button("Export"))
+            if (ImGui.Button(TcLoc.L("Export")))
             {
                 var current = _configPresetsSelector.Current;
                 if (current == null)
@@ -244,12 +244,12 @@ namespace GatherBuddy.Gui
                 Communicator.Print($"Successfully copied {current.Name} to clipboard.");
             }
 
-            if (ImGui.Button("Check"))
+            if (ImGui.Button(TcLoc.L("Check")))
             {
                 ImGui.OpenPopup("Config Presets Checker");
             }
 
-            ImGuiUtil.HoverTooltip("Check what presets are used for items from the auto-gather list");
+            ImGuiUtil.HoverTooltip(TcLoc.T("Check what presets are used for items from the auto-gather list"));
 
             var open = true;
             using (var popup = ImRaii.PopupModal("Config Presets Checker", ref open,
@@ -259,9 +259,9 @@ namespace GatherBuddy.Gui
                 {
                     using (var table = ImRaii.Table("Items", 3, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg))
                     {
-                        ImGui.TableSetupColumn("Gather List");
-                        ImGui.TableSetupColumn("Item");
-                        ImGui.TableSetupColumn("Config Preset");
+                        ImGui.TableSetupColumn(TcLoc.T("Gather List"));
+                        ImGui.TableSetupColumn(TcLoc.T("Item"));
+                        ImGui.TableSetupColumn(TcLoc.T("Config Preset"));
                         ImGui.TableHeadersRow();
 
                         var crystals = CrystalTypes
@@ -297,15 +297,15 @@ namespace GatherBuddy.Gui
                     var offset = (ImGui.GetContentRegionAvail().X - size) * 0.5f;
                     if (offset > 0.0f)
                         ImGui.SetCursorPosX(ImGui.GetCursorPosX() + offset);
-                    if (ImGui.Button("Close"))
+                    if (ImGui.Button(TcLoc.L("Close")))
                         ImGui.CloseCurrentPopup();
                 }
             }
 
             ImGuiComponents.HelpMarker(
-                "Presets are checked against the current target item in order from top to bottom.\n"
+                TcLoc.T("Presets are checked against the current target item in order from top to bottom.\n"
               + "Only the first matched preset is used, the rest are ignored.\n"
-              + "The Default preset is always last and is used if no other preset matches the item.");
+              + "The Default preset is always last and is used if no other preset matches the item."));
         }
 
         private void DrawConfigPreset(ConfigPreset preset, bool isDefault)
@@ -324,7 +324,7 @@ namespace GatherBuddy.Gui
                 }
 
                 var enabled = preset.Enabled;
-                if (ImGui.Checkbox("Enabled", ref enabled) && enabled != preset.Enabled)
+                if (ImGui.Checkbox(TcLoc.L("Enabled"), ref enabled) && enabled != preset.Enabled)
                 {
                     preset.Enabled = enabled;
                     selector.Save();
@@ -377,16 +377,16 @@ namespace GatherBuddy.Gui
                 }
 
                 ImGui.SameLine();
-                ImGui.TextUnformatted("Minimum and maximum item");
+                ImGui.TextUnformatted(TcLoc.T("Minimum and maximum item"));
 
                 ImGui.SameLine();
-                if (ImGui.RadioButton("level", !useGlv))
+                if (ImGui.RadioButton(TcLoc.L("level"), !useGlv))
                     useGlv = false;
-                ImGuiUtil.HoverTooltip("Level as shown in the gathering log and the gathering window.");
+                ImGuiUtil.HoverTooltip(TcLoc.T("Level as shown in the gathering log and the gathering window."));
                 ImGui.SameLine();
-                if (ImGui.RadioButton("glv", useGlv))
+                if (ImGui.RadioButton(TcLoc.L("glv"), useGlv))
                     useGlv = true;
-                ImGuiUtil.HoverTooltip("Gathering level (hidden stat). Use it to distinguish between different tiers of legendary nodes.");
+                ImGuiUtil.HoverTooltip(TcLoc.T("Gathering level (hidden stat). Use it to distinguish between different tiers of legendary nodes."));
                 if (useGlv != preset.ItemLevel.UseGlv)
                 {
                     if (useGlv)
@@ -422,36 +422,36 @@ namespace GatherBuddy.Gui
                     selector.Save();
                 }
 
-                ImGui.Text("Node types:");
+                ImGui.Text(TcLoc.T("Node types:"));
                 ImGui.SameLine();
-                if (ImGuiUtil.Checkbox("Regular", "", preset.NodeType.Regular, x => preset.NodeType.Regular = x))
+                if (ImGuiUtil.Checkbox(TcLoc.L("Regular"), "", preset.NodeType.Regular, x => preset.NodeType.Regular = x))
                     selector.Save();
                 ImGui.SameLine(0, ImGui.CalcTextSize("Crystals").X - ImGui.CalcTextSize("Regular").X + ItemSpacing.X);
-                if (ImGuiUtil.Checkbox("Unspoiled", "", preset.NodeType.Unspoiled, x => preset.NodeType.Unspoiled = x))
+                if (ImGuiUtil.Checkbox(TcLoc.L("Unspoiled"), "", preset.NodeType.Unspoiled, x => preset.NodeType.Unspoiled = x))
                     selector.Save();
                 ImGui.SameLine(0, ImGui.CalcTextSize("Collectables").X - ImGui.CalcTextSize("Unspoiled").X + ItemSpacing.X);
-                if (ImGuiUtil.Checkbox("Legendary", "", preset.NodeType.Legendary, x => preset.NodeType.Legendary = x))
+                if (ImGuiUtil.Checkbox(TcLoc.L("Legendary"), "", preset.NodeType.Legendary, x => preset.NodeType.Legendary = x))
                     selector.Save();
                 ImGui.SameLine(0, ImGui.CalcTextSize("Gatherables").X - ImGui.CalcTextSize("Legendary").X + ItemSpacing.X);
-                if (ImGuiUtil.Checkbox("Ephemeral", "", preset.NodeType.Ephemeral, x => preset.NodeType.Ephemeral = x))
+                if (ImGuiUtil.Checkbox(TcLoc.L("Ephemeral"), "", preset.NodeType.Ephemeral, x => preset.NodeType.Ephemeral = x))
                     selector.Save();
                 ImGui.SameLine();
-                if (ImGuiUtil.Checkbox("Clouded", "", preset.NodeType.Clouded, x => preset.NodeType.Clouded = x))
+                if (ImGuiUtil.Checkbox(TcLoc.L("Clouded"), "", preset.NodeType.Clouded, x => preset.NodeType.Clouded = x))
                     selector.Save();
 
 
-                ImGui.Text("Item types:");
+                ImGui.Text(TcLoc.T("Item types:"));
                 ImGui.SameLine(0, ImGui.CalcTextSize("Node types:").X - ImGui.CalcTextSize("Item types:").X + ItemSpacing.X);
-                if (ImGuiUtil.Checkbox("Crystals", "", preset.ItemType.Crystals, x => preset.ItemType.Crystals = x))
+                if (ImGuiUtil.Checkbox(TcLoc.L("Crystals"), "", preset.ItemType.Crystals, x => preset.ItemType.Crystals = x))
                     selector.Save();
                 ImGui.SameLine();
-                if (ImGuiUtil.Checkbox("Collectables", "", preset.ItemType.Collectables, x => preset.ItemType.Collectables = x))
+                if (ImGuiUtil.Checkbox(TcLoc.L("Collectables"), "", preset.ItemType.Collectables, x => preset.ItemType.Collectables = x))
                     selector.Save();
                 ImGui.SameLine();
-                if (ImGuiUtil.Checkbox("Gatherables", "", preset.ItemType.Other, x => preset.ItemType.Other = x))
+                if (ImGuiUtil.Checkbox(TcLoc.L("Gatherables"), "", preset.ItemType.Other, x => preset.ItemType.Other = x))
                     selector.Save();
                 ImGui.SameLine();
-                if (ImGuiUtil.Checkbox("Fish", "", preset.ItemType.Fish, x =>
+                if (ImGuiUtil.Checkbox(TcLoc.L("Fish"), "", preset.ItemType.Fish, x =>
                     {
                         preset.ItemType.Fish = x;
                         if (x)
@@ -467,13 +467,13 @@ namespace GatherBuddy.Gui
 
             if (showGeneralSettings)
             {
-                using var node = ImRaii.TreeNode("General Settings", ImGuiTreeNodeFlags.Framed);
+                using var node = ImRaii.TreeNode(TcLoc.L("General Settings"), ImGuiTreeNodeFlags.Framed);
                 if (node)
                 {
                     if (preset.ItemType.Crystals || preset.ItemType.Other)
                     {
                         var tmp = preset.GatherableMinGP;
-                        if (ImGui.DragInt("Minimum GP for gathering regular items or crystals", ref tmp, 1f, 0, ConfigPreset.MaxGP))
+                        if (ImGui.DragInt(TcLoc.L("Minimum GP for gathering regular items or crystals"), ref tmp, 1f, 0, ConfigPreset.MaxGP))
                             preset.GatherableMinGP = tmp;
                         if (ImGui.IsItemDeactivatedAfterEdit())
                             selector.Save();
@@ -482,27 +482,27 @@ namespace GatherBuddy.Gui
                     if (preset.ItemType.Collectables)
                     {
                         var tmp = preset.CollectableMinGP;
-                        if (ImGui.DragInt("Minimum GP for collecting collectables", ref tmp, 1f, 0, ConfigPreset.MaxGP))
+                        if (ImGui.DragInt(TcLoc.L("Minimum GP for collecting collectables"), ref tmp, 1f, 0, ConfigPreset.MaxGP))
                             preset.CollectableMinGP = tmp;
                         if (ImGui.IsItemDeactivatedAfterEdit())
                             selector.Save();
 
                         tmp = preset.CollectableActionsMinGP;
-                        if (ImGui.DragInt("Minimum GP for using actions on collectables", ref tmp, 1f, 0, ConfigPreset.MaxGP))
+                        if (ImGui.DragInt(TcLoc.L("Minimum GP for using actions on collectables"), ref tmp, 1f, 0, ConfigPreset.MaxGP))
                             preset.CollectableActionsMinGP = tmp;
                         if (ImGui.IsItemDeactivatedAfterEdit())
                             selector.Save();
 
                         ImGui.SameLine();
-                        if (ImGuiUtil.Checkbox($"Always use {ConcatNames(Actions.SolidAge)}",
-                                $"Use {ConcatNames(Actions.SolidAge)} regardless of starting GP if the target collectability score is reached",
+                        if (ImGuiUtil.Checkbox(TcLoc.L($"Always use {ConcatNames(Actions.SolidAge)}"),
+                                TcLoc.T($"Use {ConcatNames(Actions.SolidAge)} regardless of starting GP if the target collectability score is reached"),
                                 preset.CollectableAlwaysUseSolidAge,
                                 x => preset.CollectableAlwaysUseSolidAge = x))
                             selector.Save();
 
-                        if (ImGuiUtil.Checkbox("Manually set collectability scores",
-                                "When disabled, collectability scores will be automatically detected from the game UI.\n"
-                              + "When enabled, you can manually specify the target and minimum scores below.",
+                        if (ImGuiUtil.Checkbox(TcLoc.L("Manually set collectability scores"),
+                                TcLoc.T("When disabled, collectability scores will be automatically detected from the game UI.\n"
+                              + "When enabled, you can manually specify the target and minimum scores below."),
                                 preset.CollectableManualScores,
                                 x => preset.CollectableManualScores = x))
                             selector.Save();
@@ -510,7 +510,7 @@ namespace GatherBuddy.Gui
                         if (preset.CollectableManualScores)
                         {
                             tmp = preset.CollectableTagetScore;
-                            if (ImGui.DragInt("Target collectability score to reach before collecting", ref tmp, 1f, 0,
+                            if (ImGui.DragInt(TcLoc.L("Target collectability score to reach before collecting"), ref tmp, 1f, 0,
                                     ConfigPreset.MaxCollectability))
                                 preset.CollectableTagetScore = tmp;
                             if (ImGui.IsItemDeactivatedAfterEdit())
@@ -518,7 +518,7 @@ namespace GatherBuddy.Gui
 
                             tmp = preset.CollectableMinScore;
                             if (ImGui.DragInt(
-                                    $"Minimum collectability score to collect at the last integrity point (set to {ConfigPreset.MaxCollectability} to disable)",
+                                    TcLoc.L($"Minimum collectability score to collect at the last integrity point (set to {ConfigPreset.MaxCollectability} to disable)"),
                                     ref tmp, 1f, 0, ConfigPreset.MaxCollectability))
                                 preset.CollectableMinScore = tmp;
                             if (ImGui.IsItemDeactivatedAfterEdit())
@@ -529,11 +529,11 @@ namespace GatherBuddy.Gui
                     var isFishExclusive = preset.ItemType.Fish && !preset.ItemType.Crystals && !preset.ItemType.Other && !preset.ItemType.Collectables;
                     if (!isFishExclusive)
                     {
-                        if (ImGuiUtil.Checkbox("Automatically decide what actions to use",
-                                "This setting works differently depending on item or node type.\n"
+                        if (ImGuiUtil.Checkbox(TcLoc.L("Automatically decide what actions to use"),
+                                TcLoc.T("This setting works differently depending on item or node type.\n"
                               + "For collectables: the usual collectable rotation is used with all actions enabled.\n"
                               + "For unspoiled and legendary nodes: actions are chosen to maximise the yield.\n"
-                              + "For regular nodes: actions are chosen to maximise the yield per GP spent.\n",
+                              + "For regular nodes: actions are chosen to maximise the yield per GP spent.\n"),
                                 preset.ChooseBestActionsAutomatically,
                                 x => preset.ChooseBestActionsAutomatically = x))
                             selector.Save();
@@ -541,7 +541,7 @@ namespace GatherBuddy.Gui
 
                     if (!preset.ItemType.Fish && preset.ChooseBestActionsAutomatically && preset.NodeType.Regular)
                     {
-                        if (ImGuiUtil.Checkbox("Hold off spending GP until a node with the best bonuses",
+                        if (ImGuiUtil.Checkbox(TcLoc.L("Hold off spending GP until a node with the best bonuses"),
                                 "This setting is for regular nodes only. When enabled, GP would be kept for nodes with bonuses\n"
                               + "that would give the best possible yield per GP spent. Make sure that nodes with +2 integrity,\n"
                               + "+3 yield, and +100% boon chance hidden bonuses do exist, and you can meet their requirements.\n"
@@ -557,7 +557,7 @@ namespace GatherBuddy.Gui
             using var width2 = ImRaii.ItemWidth(SetInputWidth - ImGui.GetStyle().IndentSpacing);
             if ((preset.ItemType.Crystals || preset.ItemType.Other) && !preset.ChooseBestActionsAutomatically)
             {
-                using var node = ImRaii.TreeNode("Gathering Actions", ImGuiTreeNodeFlags.Framed);
+                using var node = ImRaii.TreeNode(TcLoc.L("Gathering Actions"), ImGuiTreeNodeFlags.Framed);
                 if (node)
                 {
                     DrawActionConfig(ConcatNames(Actions.Luck),      preset.GatherableActions.Luck,      selector.Save);
@@ -578,7 +578,7 @@ namespace GatherBuddy.Gui
 
             if (preset.ItemType.Collectables && !preset.ChooseBestActionsAutomatically)
             {
-                using var node = ImRaii.TreeNode("Collectable Actions", ImGuiTreeNodeFlags.Framed);
+                using var node = ImRaii.TreeNode(TcLoc.L("Collectable Actions"), ImGuiTreeNodeFlags.Framed);
                 if (node)
                 {
                     DrawActionConfig(Actions.Scour.Names.Botanist,      preset.CollectableActions.Scour,      selector.Save);
@@ -590,10 +590,10 @@ namespace GatherBuddy.Gui
             }
             if (preset.ItemType.Fish)
             {
-                using var node = ImRaii.TreeNode("Fishing Actions", ImGuiTreeNodeFlags.Framed);
+                using var node = ImRaii.TreeNode(TcLoc.L("Fishing Actions"), ImGuiTreeNodeFlags.Framed);
                 if (node)
                 {
-                    DrawToggleConfig("Patience / Patience II", preset.FishingActions.Patience, selector.Save);
+                    DrawToggleConfig(TcLoc.L("Patience / Patience II"), preset.FishingActions.Patience, selector.Save);
                     DrawFishingActionConfig(Actions.DoubleHook.Name, preset.FishingActions.DoubleHook, selector.Save, preset.FishingActions.TripleHook);
                     DrawFishingActionConfig(Actions.TripleHook.Name, preset.FishingActions.TripleHook, selector.Save, preset.FishingActions.DoubleHook);
                     DrawFishingActionConfig(Actions.PrizeCatch.Name,    preset.FishingActions.PrizeCatch,    selector.Save);
@@ -606,15 +606,15 @@ namespace GatherBuddy.Gui
             }
 
             {
-                using var node = ImRaii.TreeNode("Consumables", ImGuiTreeNodeFlags.Framed);
+                using var node = ImRaii.TreeNode(TcLoc.L("Consumables"), ImGuiTreeNodeFlags.Framed);
                 if (node)
                 {
-                    DrawActionConfig("Cordial",         preset.Consumables.Cordial,        selector.Save, PossibleCordials);
-                    DrawActionConfig("Food",            preset.Consumables.Food,           selector.Save, PossibleFoods,           true);
-                    DrawActionConfig("Medicine",        preset.Consumables.Potion,         selector.Save, PossiblePotions,         true);
-                    DrawActionConfig("Manual",          preset.Consumables.Manual,         selector.Save, PossibleManuals,         true);
-                    DrawActionConfig("Squadron Manual", preset.Consumables.SquadronManual, selector.Save, PossibleSquadronManuals, true);
-                    DrawActionConfig("Squadron Pass",   preset.Consumables.SquadronPass,   selector.Save, PossibleSquadronPasses,  true);
+                    DrawActionConfig(TcLoc.L("Cordial"),         preset.Consumables.Cordial,        selector.Save, PossibleCordials);
+                    DrawActionConfig(TcLoc.L("Food"),            preset.Consumables.Food,           selector.Save, PossibleFoods,           true);
+                    DrawActionConfig(TcLoc.L("Medicine"),        preset.Consumables.Potion,         selector.Save, PossiblePotions,         true);
+                    DrawActionConfig(TcLoc.L("Manual"),          preset.Consumables.Manual,         selector.Save, PossibleManuals,         true);
+                    DrawActionConfig(TcLoc.L("Squadron Manual"), preset.Consumables.SquadronManual, selector.Save, PossibleSquadronManuals, true);
+                    DrawActionConfig(TcLoc.L("Squadron Pass"),   preset.Consumables.SquadronPass,   selector.Save, PossibleSquadronPasses,  true);
                 }
             }
 
@@ -633,14 +633,14 @@ namespace GatherBuddy.Gui
 
             var halfWidth = (SetInputWidth - ImGui.GetStyle().ItemSpacing.X) / 2;
 
-            if (ImGuiUtil.Checkbox("Enabled", "", action.Enabled, x => action.Enabled = x))
+            if (ImGuiUtil.Checkbox(TcLoc.L("Enabled"), "", action.Enabled, x => action.Enabled = x))
                 save();
             if (!action.Enabled)
                 return;
 
             if (action is ConfigPreset.ActionConfigIntegrity action2)
             {
-                if (ImGuiUtil.Checkbox("Use only on first step", "Use only if no items have been gathered from the node yet",
+                if (ImGuiUtil.Checkbox(TcLoc.L("Use only on first step"), TcLoc.T("Use only if no items have been gathered from the node yet"),
                         action2.FirstStepOnly, x => action2.FirstStepOnly = x))
                     save();
             }
@@ -681,7 +681,7 @@ namespace GatherBuddy.Gui
                     save();
                 }
                 ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
-                ImGui.TextUnformatted("Minimum and maximum GP");
+                ImGui.TextUnformatted(TcLoc.T("Minimum and maximum GP"));
             }
 
             if (action is ConfigPreset.ActionConfigBoon action3)
@@ -723,14 +723,14 @@ namespace GatherBuddy.Gui
                 }
 
                 ImGui.SameLine(0, ImGui.GetStyle().ItemInnerSpacing.X);
-                ImGui.TextUnformatted("Minimum and maximum boon chance");
+                ImGui.TextUnformatted(TcLoc.T("Minimum and maximum boon chance"));
             }
 
             if (action is ConfigPreset.ActionConfigIntegrity action4)
             {
                 var tmp = action4.MinIntegrity;
                 ImGui.SetNextItemWidth(SetInputWidth);
-                if (ImGui.DragInt("Minimum initial node integrity", ref tmp, 0.1f, 1, ConfigPreset.MaxIntegrity))
+                if (ImGui.DragInt(TcLoc.L("Minimum initial node integrity"), ref tmp, 0.1f, 1, ConfigPreset.MaxIntegrity))
                     action4.MinIntegrity = tmp;
                 if (ImGui.IsItemDeactivatedAfterEdit())
                     save();
@@ -740,7 +740,7 @@ namespace GatherBuddy.Gui
             {
                 var tmp = action5.MinYieldBonus;
                 ImGui.SetNextItemWidth(SetInputWidth);
-                if (ImGui.DragInt("Minimum yield bonus", ref tmp, 0.1f, 1, 3))
+                if (ImGui.DragInt(TcLoc.L("Minimum yield bonus"), ref tmp, 0.1f, 1, 3))
                     action5.MinYieldBonus = tmp;
                 if (ImGui.IsItemDeactivatedAfterEdit())
                     save();
@@ -750,7 +750,7 @@ namespace GatherBuddy.Gui
             {
                 var tmp = action6.MinYieldTotal;
                 ImGui.SetNextItemWidth(SetInputWidth); 
-                if (ImGui.DragInt("Minimum total yield", ref tmp, 0.1f, 1, 30))
+                if (ImGui.DragInt(TcLoc.L("Minimum total yield"), ref tmp, 0.1f, 1, 30))
                     action6.MinYieldTotal = tmp;
                 if (ImGui.IsItemDeactivatedAfterEdit())
                     save();
@@ -773,7 +773,7 @@ namespace GatherBuddy.Gui
                     .ToList();
 
                 var       selected = (action7.ItemId > 0 ? list.FirstOrDefault(x => x.rowid == action7.ItemId).name : null) ?? string.Empty;
-                using var combo    = ImRaii.Combo($"Select {name.ToLower()}", selected);
+                using var combo    = ImRaii.Combo(TcLoc.L($"Select {name.ToLower()}"), selected);
                 if (combo)
                 {
                     if (ImGui.Selectable(string.Empty, action7.ItemId <= 0))
@@ -809,7 +809,7 @@ namespace GatherBuddy.Gui
             if (!node)
                 return;
 
-            if (ImGuiUtil.Checkbox("Enabled", "", action.Enabled, x => action.Enabled = x))
+            if (ImGuiUtil.Checkbox(TcLoc.L("Enabled"), "", action.Enabled, x => action.Enabled = x))
                 save();
         }
 
@@ -819,7 +819,7 @@ namespace GatherBuddy.Gui
             if (!node)
                 return;
 
-            if (ImGuiUtil.Checkbox("Enabled", "", action.Enabled, x =>
+            if (ImGuiUtil.Checkbox(TcLoc.L("Enabled"), "", action.Enabled, x =>
                 {
                     action.Enabled = x;
                     if (x && oppositeAction != null)
@@ -830,14 +830,14 @@ namespace GatherBuddy.Gui
                 return;
 
             var thresholdAbove = action.GpThresholdAbove;
-            if (ImGui.RadioButton("Use when GP is Above", thresholdAbove))
+            if (ImGui.RadioButton(TcLoc.L("Use when GP is Above"), thresholdAbove))
             {
                 action.GpThresholdAbove = true;
                 save();
             }
 
             ImGui.SameLine();
-            if (ImGui.RadioButton("Below", !thresholdAbove))
+            if (ImGui.RadioButton(TcLoc.L("Below"), !thresholdAbove))
             {
                 action.GpThresholdAbove = false;
                 save();
@@ -845,7 +845,7 @@ namespace GatherBuddy.Gui
 
             var threshold = action.GpThreshold;
             ImGui.SetNextItemWidth(SetInputWidth / 2);
-            if (ImGui.DragInt("GP Threshold", ref threshold, 1, 0, ConfigPreset.MaxGP))
+            if (ImGui.DragInt(TcLoc.L("GP Threshold"), ref threshold, 1, 0, ConfigPreset.MaxGP))
                 action.GpThreshold = threshold;
             if (ImGui.IsItemDeactivatedAfterEdit())
                 save();

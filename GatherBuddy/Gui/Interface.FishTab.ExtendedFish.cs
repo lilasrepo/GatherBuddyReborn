@@ -333,13 +333,13 @@ public partial class Interface
         {
             if (!fish.Data.FishRestrictions.HasFlag(FishRestrictions.Weather))
             {
-                ImUtf8.TextFramed("No Weather Restrictions"u8, ColorId.HeaderWeather.Value());
+                ImUtf8.TextFramed(TcLoc.T8("No Weather Restrictions"u8), ColorId.HeaderWeather.Value());
                 return;
             }
 
             if (fish.WeatherIcons.Length == 0 && fish.TransitionIcons.Length == 0)
             {
-                ImUtf8.TextFramed("Unknown Weather Restrictions"u8, ColorId.HeaderWeather.Value());
+                ImUtf8.TextFramed(TcLoc.T8("Unknown Weather Restrictions"u8), ColorId.HeaderWeather.Value());
                 return;
             }
 
@@ -398,7 +398,7 @@ public partial class Interface
         {
             if (fish.Bait.Length == 0)
             {
-                ImUtf8.TextFramed("Unknown Catch Method"u8, 0xFF0000A0);
+                ImUtf8.TextFramed(TcLoc.T8("Unknown Catch Method"u8), 0xFF0000A0);
                 return;
             }
 
@@ -538,7 +538,7 @@ public partial class Interface
         private static void PrintPoints(ExtendedFish fish)
         {
             if (fish.Data.Points > 0)
-                ImUtf8.TextFramed($"Worth {fish.Data.Points} Points", 0xFF006400);
+                ImUtf8.TextFramed(TcLoc.T($"Worth {fish.Data.Points} Points"), 0xFF006400);
         }
 
         public void SetTooltip(Territory territory, Vector2 iconSize, Vector2 smallIconSize, Vector2 weatherIconSize, bool printName,
@@ -548,7 +548,7 @@ public partial class Interface
             using var style   = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing * new Vector2(1f, 1.5f));
             if (printName)
                 PrintName(this);
-            ImUtf8.TextFramed($"Item ID: {Data.ItemId}", 0xFF808080);
+            ImUtf8.TextFramed(TcLoc.T($"Item ID: {Data.ItemId}"), 0xFF808080);
             PrintTime(this);
             PrintWeather(this, weatherIconSize);
             PrintBait(this, territory, iconSize, smallIconSize);
