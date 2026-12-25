@@ -135,7 +135,7 @@ internal sealed unsafe class NativeItemTooltipBridge : IDisposable
         try
         {
             _tooltipExpandRight = expandRight;
-            stage->TooltipManager.ShowTooltip(AtkTooltipType.Item, parentAddonId, _anchorNode, &tooltipArgs, &TooltipPositionCallback);
+            stage->TooltipManager.ShowTooltip(AtkTooltipManager.AtkTooltipType.Item, parentAddonId, _anchorNode, &tooltipArgs, &TooltipPositionCallback);
             _tooltipVisible = true;
             _tooltipParentAddonId = parentAddonId;
             _tooltipItemId = itemId;

@@ -20,7 +20,7 @@ public static class VendorDevExclusions
         1046491u,
         1049034u,
     ];
-    private static readonly HashSet<string> ExcludedRouteKeys = [with(StringComparer.Ordinal)];
+    private static readonly HashSet<string> ExcludedRouteKeys = new(StringComparer.Ordinal);
 
     public static IReadOnlyList<VendorNpc> GetSelectableNpcs(IReadOnlyList<VendorNpc> npcs, string context, string? itemName = null)
     {

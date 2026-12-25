@@ -1,4 +1,4 @@
-﻿using FFXIVClientStructs.FFXIV.Client.UI.Misc;
+using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using GatherBuddy.Crafting;
 using GatherBuddy.Plugin;
 using Lumina.Excel.Sheets;
@@ -214,7 +214,7 @@ public partial class VulcanWindow
                 SelectedMacroId = settings.SelectedMacroId,
                 MacroMode = settings.MacroMode,
                 SolverOverride = settings.SolverOverride,
-                IngredientPreferences = [with(settings.IngredientPreferences)],
+                IngredientPreferences = new(settings.IngredientPreferences),
             };
         }
 

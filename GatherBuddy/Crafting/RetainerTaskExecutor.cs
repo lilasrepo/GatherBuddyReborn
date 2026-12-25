@@ -1008,7 +1008,7 @@ internal unsafe class RetainerTaskExecutor
 
         foreach (var obj in Dalamud.Objects)
         {
-            if (obj.ObjectKind != ObjectKind.HousingEventObject && obj.ObjectKind != ObjectKind.EventObj)
+            if (obj.ObjectKind != ObjectKind.Housing && obj.ObjectKind != ObjectKind.EventObj)
             {
                 continue;
             }
@@ -1048,7 +1048,7 @@ internal unsafe class RetainerTaskExecutor
 
         foreach (var obj in Dalamud.Objects)
         {
-            if (obj.ObjectKind != ObjectKind.HousingEventObject && obj.ObjectKind != ObjectKind.EventObj)
+            if (obj.ObjectKind != ObjectKind.Housing && obj.ObjectKind != ObjectKind.EventObj)
             {
                 continue;
             }
@@ -1060,7 +1060,7 @@ internal unsafe class RetainerTaskExecutor
                 continue;
             }
 
-            var maxDist = obj.ObjectKind == ObjectKind.HousingEventObject ? 6.5f : 4.75f;
+            var maxDist = obj.ObjectKind == ObjectKind.Housing ? 6.5f : 4.75f;
             if (Vector3.Distance(obj.Position, player.Position) > maxDist)
             {
                 continue;

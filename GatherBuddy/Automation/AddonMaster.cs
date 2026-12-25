@@ -61,7 +61,7 @@ public static unsafe class AddonMaster
         {
             get
             {
-                return Addon->PromptText != null ? NormalizePromptText(Addon->PromptText->NodeText.AsDalamudSeString().TextValue) : string.Empty;
+                return Addon->PromptText != null ? NormalizePromptText(global::Dalamud.Memory.MemoryHelper.ReadSeString(&Addon->PromptText->NodeText).TextValue) : string.Empty;
             }
         }
 
@@ -210,7 +210,7 @@ public static unsafe class AddonMaster
         public PurifyResult(nint addon) : base(addon) { }
         public PurifyResult(void* addon) : base(addon) { }
 
-        public SeString BannerSeString => Base->GetTextNodeById(2)->NodeText.AsDalamudSeString();
+        public SeString BannerSeString => global::Dalamud.Memory.MemoryHelper.ReadSeString(&Base->GetTextNodeById(2)->NodeText);
         public string BannerText => BannerSeString.ToString();
         public AtkComponentButton* AutomaticButton => Addon->GetComponentButtonById(19);
         public AtkComponentButton* CloseButton => Addon->GetComponentButtonById(20);

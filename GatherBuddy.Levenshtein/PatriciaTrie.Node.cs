@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 namespace GatherBuddy.Levenshtein;
 
@@ -27,7 +27,7 @@ public partial class PatriciaTrie<T>
             Data = default;
             Word = StringView.Empty;
             TotalWord = StringView.Empty;
-            Children = [with(NodeComparer.Default)];
+            Children = new(NodeComparer.Default);
             HasData = false;
         }
 
@@ -41,7 +41,7 @@ public partial class PatriciaTrie<T>
             Word = totalWord.Substring(parent.TotalWord.Length, totalWord.Length - parent.TotalWord.Length);
             TotalWord = totalWord;
             HasData = hasData;
-            Children = [with(NodeComparer.Default)];
+            Children = new(NodeComparer.Default);
             parent.Children.Add(this);
         }
 

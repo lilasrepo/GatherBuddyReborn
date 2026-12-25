@@ -34,7 +34,7 @@ public class AlarmGroup
     {
         Name = group.Name;
         Description = group.Description;
-        Alarms = [with(group.Nodes.Count)];
+        Alarms = new(group.Nodes.Count);
         foreach (var node in group.Nodes)
         {
             if (node.Item.InternalLocationId <= 0

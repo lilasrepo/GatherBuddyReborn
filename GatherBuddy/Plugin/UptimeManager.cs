@@ -1,4 +1,4 @@
-﻿using GatherBuddy.Classes;
+using GatherBuddy.Classes;
 using GatherBuddy.Config;
 using GatherBuddy.Enums;
 using GatherBuddy.Interfaces;
@@ -253,7 +253,7 @@ public class UptimeManager : IDisposable
         return false;
     }
 
-    private void OnTerritoryChange(uint id)
+    private void OnTerritoryChange(ushort id)
         => SetCurrentTerritory(id);
 
     public void Dispose()
@@ -373,7 +373,7 @@ public class UptimeManager : IDisposable
                 continue;
             }
 
-            Debug.Assert(spot.Items.Contains(f));
+            Debug.Assert(Array.IndexOf(spot.Items, f) >= 0);
             var time = GetUptime(f, spot.Territory, now);
             if (!IntervalBetter(uptime, time, now))
             {

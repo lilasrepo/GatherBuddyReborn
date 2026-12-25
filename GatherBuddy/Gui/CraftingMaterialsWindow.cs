@@ -61,7 +61,7 @@ public class CraftingMaterialsWindow : M3PanelWindow
     private static float MinPanelHeight
         => VulcanUiScaling.Scaled(150f);
 
-    private static readonly Dictionary<string, bool> MobDropZoneOpenStates = [with(StringComparer.Ordinal)];
+    private static readonly Dictionary<string, bool> MobDropZoneOpenStates = new(StringComparer.Ordinal);
 
     private enum RetainerColumnMode
     {

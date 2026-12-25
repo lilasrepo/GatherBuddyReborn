@@ -975,9 +975,9 @@ namespace GatherBuddy.Gui
                 if (table)
                 {
                     ImGui.TableSetupScrollFreeze(0, 1);
-                    ImGui.TableSetupColumn("Gather list");
-                    ImGui.TableSetupColumn("Item");
-                    ImGui.TableSetupColumn("Config preset");
+                    ImGui.TableSetupColumn(TcLoc.T("Gather list"));
+                    ImGui.TableSetupColumn(TcLoc.T("Item"));
+                    ImGui.TableSetupColumn(TcLoc.T("Config preset"));
                     ImGui.TableHeadersRow();
 
                     foreach (var (list, name, item) in rows)

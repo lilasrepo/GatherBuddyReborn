@@ -1,4 +1,5 @@
-using Dalamud.Game.Chat;
+using Dalamud.Game.Addon.Lifecycle;
+using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Types;
 using Dalamud.Game.Gui.Toast;
@@ -168,13 +169,13 @@ namespace GatherBuddy.AutoGather
             }
         }
 
-        private void OnMessageHandled(IHandleableChatMessage chatMessage)
+        private void OnMessageHandled(XivChatType type, int timestamp, ref global::Dalamud.Game.Text.SeStringHandling.SeString sender, ref global::Dalamud.Game.Text.SeStringHandling.SeString message, ref bool isHandled)
         {
             try
             {
-                if (chatMessage.LogKind is (XivChatType)2243)
+                if (type is (XivChatType)2243)
                 {
-                    var text = chatMessage.Message.TextValue;
+                    var text = message.TextValue;
                     var id = 0u;
                     foreach (var row in Dalamud.GameData.GetExcelSheet<LogMessage>())
                     {
@@ -2315,7 +2316,7 @@ namespace GatherBuddy.AutoGather
             {
                 foreach (var gameObject in Dalamud.Objects)
                 {
-                    if (allPositions.Contains((gameObject.BaseId, gameObject.Position)))
+                    if (allPositions.Contains((gameObject.DataId, gameObject.Position)))
                     {
                         visibleNodes.Add(gameObject);
                     }

@@ -201,8 +201,8 @@ namespace GatherBuddy.AutoGather
         internal ReadOnlyDictionary<GatheringNode, TimeInterval> DebugVisitedTimedLocations
             => _activeItemList.DebugVisitedTimedLocations;
 
-        public readonly HashSet<Vector3> FarNodesSeenSoFar = [with(8)];
-        public readonly List<uint> VisitedNodes = [with(4)];
+        public readonly HashSet<Vector3> FarNodesSeenSoFar = new(8);
+        public readonly List<uint> VisitedNodes = new(4);
         // Distance at which a node is expected to become visible, and it is given up on if it does not.
         public const float NodeVisibilityDistance = 50f;
 
@@ -238,6 +238,9 @@ namespace GatherBuddy.AutoGather
 
         public static unsafe AddonMaterializeDialog* MaterializeAddon
             => GetAddon<AddonMaterializeDialog>("Materialize");
+
+        public static unsafe AddonMaterializeDialog* MaterializeDialogAddon
+            => GetAddon<AddonMaterializeDialog>("MaterializeDialog");
 
         public static unsafe AddonSelectYesno* SelectYesnoAddon
             => GetAddon<AddonSelectYesno>("SelectYesno");

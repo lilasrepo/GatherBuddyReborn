@@ -4,18 +4,21 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using GatherBuddy.Classes;
 using GatherBuddy.Enums;
+using GatherBuddy.SeFunctions;
 using System;
 
 namespace GatherBuddy.FishTimer.Parser;
 
 public unsafe partial class FishingParser : IDisposable
 {
-    public event Action<FishingSpot?>? BeganFishing;
-    public event Action? BeganMooching;
-    public event Action<Fish, ushort, byte, bool, bool>? CaughtFish;
-    public event Action<FishingSpot>? IdentifiedSpot;
-    public event Action<HookSet>? HookedIn;
-    private readonly Hook<AgentCatch.Delegates.UpdateCatch> _catchHook;
+    public event Action<FishingSpot?>?                       BeganFishing;
+    public event Action?                                     BeganMooching;
+    public event Action<Fish, ushort, byte, bool, bool>?     CaughtFish;
+    public event Action<FishingSpot>?                        IdentifiedSpot;
+    public event Action<HookSet>?                            HookedIn;
+    // porting-note(api13): CS 6966 has no AgentCatch; the catch popup is hooked by signature
+    // through SeFunctions/UpdateFishCatch.cs instead (same game function AutoHook hooks).
+    private readonly Hook<UpdateCatchDelegate>?              _catchHook;
     private readonly Hook<ActionManager.Delegates.UseAction> _hookHook;
 
     public FishingParser(IGameInteropProvider provider)
@@ -23,9 +26,7 @@ public unsafe partial class FishingParser : IDisposable
         FishingSpotNames = SetupFishingSpotNames(false);
         OceanFishingSpotNames = SetupFishingSpotNames(true);
 
-        _catchHook = provider.HookFromAddress<AgentCatch.Delegates.UpdateCatch>(
-            (nint)AgentCatch.MemberFunctionPointers.UpdateCatch,
-            OnCatchUpdate);
+        _catchHook = new UpdateFishCatch(Dalamud.SigScanner).CreateHook(provider, OnCatchUpdate);
 
         _hookHook = provider.HookFromAddress<ActionManager.Delegates.UseAction>(
             (nint)ActionManager.MemberFunctionPointers.UseAction,
@@ -34,14 +35,14 @@ public unsafe partial class FishingParser : IDisposable
 
     public void Enable()
     {
-        _catchHook.Enable();
+        _catchHook?.Enable();
         _hookHook.Enable();
         Dalamud.Chat.ChatMessage += OnMessageDelegate;
     }
 
     public void Disable()
     {
-        _catchHook.Disable();
+        _catchHook?.Disable();
         _hookHook.Disable();
         Dalamud.Chat.ChatMessage -= OnMessageDelegate;
     }
@@ -49,13 +50,13 @@ public unsafe partial class FishingParser : IDisposable
     public void Dispose()
     {
         Disable();
-        _catchHook.Dispose();
+        _catchHook?.Dispose();
         _hookHook.Dispose();
         GC.SuppressFinalize(this);
     }
 
     private void OnCatchUpdate(
-        AgentCatch* thisPtr,
+        IntPtr thisPtr,
         uint itemId,
         bool isLarge,
         ushort size,
@@ -63,14 +64,14 @@ public unsafe partial class FishingParser : IDisposable
         byte level,
         byte stars,
         byte oceanStars,
-        bool isMoochable,
-        bool isFirstTimeCatch,
+        byte isMoochable,
+        byte isFirstTimeCatch,
         byte a11,
         byte a12)
     {
         if (!GatherBuddy.Config.HideFishSizePopup)
         {
-            _catchHook.Original(thisPtr, itemId, isLarge, size, amount, level, stars, oceanStars, isMoochable, isFirstTimeCatch, a11, a12);
+            _catchHook?.Original(thisPtr, itemId, isLarge, size, amount, level, stars, oceanStars, isMoochable, isFirstTimeCatch, a11, a12);
         }
 
         // Check against collectibles.

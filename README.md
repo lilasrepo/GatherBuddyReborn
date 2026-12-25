@@ -1,53 +1,59 @@
-# [![](https://raw.githubusercontent.com/FFXIV-CombatReborn/RebornAssets/main/IconAssets/GBR_Icon.png)](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn)
+# GatherBuddy Reborn（繁中服移植版）
 
-**GatherBuddyReborn**
+依物品名稱尋找採集點與魚類，追蹤出現時間與天氣，也能依清單自動採集。
 
-![Github Latest Releases](https://img.shields.io/github/downloads/FFXIV-CombatReborn/GatherBuddyReborn/latest/total.svg?style=for-the-badge)
-![Github License](https://img.shields.io/github/license/FFXIV-CombatReborn/GatherBuddyReborn.svg?label=License&style=for-the-badge)
-[![](https://dcbadge.limes.pink/api/server/p54TZMPnC9)](https://discord.gg/p54TZMPnC9)
+這是 [FFXIV-CombatReborn/GatherBuddyReborn](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn) 的非官方移植版，供繁體中文版 FFXIV 使用。所有插件的安裝方式和說明請看[插件總覽](https://github.com/lilasrepo/DalamudPlugins#readme)。
 
-[![Crowdin](https://badges.crowdin.net/gatherbuddy-reborn/localized.svg)](https://crowdin.com)
+## 功能
 
-GatherBuddyReborn (GBR) is a community-made fork of the original GatherBuddy plugin for Final Fantasy XIV. It helps with all things gathering, and adds automated routes using the vnavmesh navigation plugin.
+- 查詢採集點、魚類的位置與出現條件
+- 限時採集點與天氣提醒
+- 依清單自動採集
+- 釣魚計時與紀錄
 
-## Features
+## 搭配的插件
 
-- **AutoGather**: Automated pathing for gathering up to 10 full stacks (999 each) of a resource.
-- **Resource Queueing**: Create a list of resources you want and GBR will gather up to 10 stacks of each!
-- **Full BTN/MIN Automation**: GBR can find any Botanist or Miner item in the world and gather it for you, with no input needed after the initial setup.
+| 插件 | 用途 | 必要 |
+|---|---|---|
+| [vnavmesh](https://github.com/lilasrepo/ffxiv_navmesh) | 自動採集時必須安裝 | 否 |
 
-**NOTE**: The vnavmesh plugin is *required* for full automation. It is a separate plugin; see [vnavmesh](https://github.com/awgil/ffxiv_navmesh) for details.
-  
-## Installing
-If you have the original GatherBuddy installed, uninstall it first. GatherBuddyReborn will not run while it is installed.
+## 安裝
 
-- Enter `/xlsettings` in the chat window and go to the Experimental tab in the window that opens.
-- **Scroll past the DevPlugins section to the Custom Plugin Repositories section.**
-- Paste the repository link below into the first free text field.
-```
-https://raw.githubusercontent.com/FFXIV-CombatReborn/CombatRebornRepo/main/pluginmaster.json
-```
-- Click the + button, then make sure the checkbox beside the new entry is ticked.
-- **Click the Save icon in the bottom right.**
+1. 在遊戲內輸入 `/xlsettings`，切到「實驗性功能」分頁。
+2. 在「自訂插件存放庫」貼上下面的網址，按 **+**，再儲存。
 
-The repository's plugins now appear in the Available Plugins tab of the Dalamud Plugin Installer. Adding the repository does not install anything; find GatherBuddy Reborn in that tab and install it.
+   ```
+   https://raw.githubusercontent.com/lilasrepo/DalamudPlugins/main/pluginmaster.json
+   ```
 
-## Want to contribute?
+3. 輸入 `/xlplugins`，搜尋 **GatherBuddy Reborn** 並安裝。
 
-- Create a fork
-- Make your changes
-- Test the changes
-- Create a PR and point it to main
+## 使用方式
 
-## Links
+輸入 `/gbr` 開啟視窗。要自動採集時，先建立自動採集清單，再啟用自動採集。
 
-[vnavmesh](https://github.com/awgil/ffxiv_navmesh) Required for automated navigation
+| 指令 | 說明 |
+|---|---|
+| `/gbr` | 開啟主視窗 |
+| `/gather <物品>` | 傳送到最近的採集點並換上對應裝備 |
+| `/gathermin <物品>` | 只找採掘師的採集點 |
+| `/gatherbtn <物品>` | 只找園藝師的採集點 |
+| `/gatherfish <魚>` | 傳送到最近的釣場 |
+| `/gather alarm` | 前往上一個提醒的採集點 |
 
-## Attribution and Acknowledgements
+**注意**：不能和原版 GatherBuddy 一起使用，安裝前請先移除原版。
 
-GatherBuddyReborn relies heavily on the work of the people below. Without it, GatherBuddyReborn would not be what it is today. Listing them here does NOT mean they endorse GatherBuddyReborn. In alphabetical order:
+## 問題回報
 
-- All of the contributors to Dalamud and FFXIVLauncher
-- [Artisan](https://github.com/PunishXIV/Artisan): Taurenkey, pksage, Limiana, et al.
-- [GatherBuddy](https://github.com/Ottermandias/GatherBuddy): Ottermandias, et al.
-- [vnavmesh](https://github.com/awgil/ffxiv_navmesh): awgil, xanderscore, et al.
+請到 [DalamudPlugins 的 Issues](https://github.com/lilasrepo/DalamudPlugins/issues) 回報，**不要回報給原作者**。
+
+## 原作者與授權
+
+- 原作者：The Combat Reborn Team（原始 GatherBuddy 作者為 Ottermandias）
+- 原始 repo：[FFXIV-CombatReborn/GatherBuddyReborn](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn)
+- 授權依原始 repo 為準，著作權屬於原作者。
+- 使用第三方插件可能違反遊戲規範，請自行評估並承擔風險。
+
+---
+
+**English**: Unofficial port of [FFXIV-CombatReborn/GatherBuddyReborn](https://github.com/FFXIV-CombatReborn/GatherBuddyReborn) for the Traditional Chinese FFXIV client. All original work belongs to its authors. Please report problems with this port [here](https://github.com/lilasrepo/DalamudPlugins/issues), not to the original authors.

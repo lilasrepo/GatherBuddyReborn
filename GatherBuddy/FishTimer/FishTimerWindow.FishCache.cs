@@ -352,8 +352,8 @@ public partial class FishTimerWindow
 
                         if (_fish.MutliHookUpper == _fish.MultiHookLower)
                         {
-                            ImGui.TextUnformatted($"Double Hook for {_fish.MultiHookLower} fish{(_fish.Points > 0 ? $" worth {_fish.Points * _fish.MultiHookLower} points" : "")}");
-                            ImGui.TextUnformatted($"Triple Hook for {TripleHookCount(_fish.MultiHookLower)} fish{(_fish.Points > 0 ? $" worth {_fish.Points * TripleHookCount(_fish.MultiHookLower)} points" : "")}");
+                            ImGui.TextUnformatted(TcLoc.T($"Double Hook for {_fish.MultiHookLower} fish{(_fish.Points > 0 ? $" worth {_fish.Points * _fish.MultiHookLower} points" : "")}"));
+                            ImGui.TextUnformatted(TcLoc.T($"Triple Hook for {TripleHookCount(_fish.MultiHookLower)} fish{(_fish.Points > 0 ? $" worth {_fish.Points * TripleHookCount(_fish.MultiHookLower)} points" : "")}"));
                         }
                         else
                         {
@@ -401,7 +401,7 @@ public partial class FishTimerWindow
                         using var tooltip = ImRaii.Tooltip();
                         window._style.Push(ImGuiStyleVar.ItemSpacing, window._originalSpacing);
 
-                        ImGui.TextUnformatted($"This fish is a {_fish.OceanSpecies.ToString().ToLower()}");
+                        ImGui.TextUnformatted(TcLoc.T($"This fish is a {_fish.OceanSpecies.ToString().ToLower()}"));
 
                         window._style.Pop();
                     }

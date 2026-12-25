@@ -12,8 +12,8 @@ public static unsafe class Player
     public static IPlayerCharacter? Object => Dalamud.Objects.LocalPlayer;
     [MemberNotNullWhen(true, nameof(Object))]
     public static bool Available => Dalamud.Objects.LocalPlayer != null;
-
-    public static IReadOnlyCollection<IStatus> Status => Dalamud.Objects.LocalPlayer?.StatusList ?? (IReadOnlyCollection<IStatus>)[];
+    
+    public static IReadOnlyCollection<global::Dalamud.Game.ClientState.Statuses.Status> Status => Dalamud.Objects.LocalPlayer?.StatusList ?? (IReadOnlyCollection<global::Dalamud.Game.ClientState.Statuses.Status>)[];
     public static int Level => Dalamud.Objects.LocalPlayer?.Level ?? 0;
     public static uint Job => Dalamud.Objects.LocalPlayer?.ClassJob.RowId ?? 0;
 

@@ -100,7 +100,7 @@ public static class VendorShopResolver
     public static IReadOnlySet<uint> DyeItemIds => _dyeItemIds;
 
     public static HashSet<uint> GetAllVendorNpcIds()
-        => [with(_allVendorNpcIds)];
+        => new(_allVendorNpcIds);
 
     public static int GetInclusionShopSubPageCount(uint inclusionShopId, int pageIndex)
     {
@@ -405,8 +405,8 @@ public static class VendorShopResolver
     {
         try
         {
-            _gatherableIds = [with(GatherBuddy.GameData.Gatherables.Keys)];
-            _fishIds = [with(GatherBuddy.GameData.Fishes.Keys)];
+            _gatherableIds = new(GatherBuddy.GameData.Gatherables.Keys);
+            _fishIds = new(GatherBuddy.GameData.Fishes.Keys);
 
             _craftableIds = [];
             _housingItemIds = [];
@@ -1198,7 +1198,7 @@ public static class VendorShopResolver
 
                 entries.Add(new VendorShopEntry(
                     itemId, item.Name.ExtractText(), (ushort)item.Icon,
-                    price, GilCurrencyItemId, "Gil", [with(npcs)], VendorShopType.GilShop, VendorCurrencyGroup.Gil));
+                    price, GilCurrencyItemId, "Gil", new(npcs), VendorShopType.GilShop, VendorCurrencyGroup.Gil));
             }
         }
 
@@ -1463,7 +1463,7 @@ public static class VendorShopResolver
 
                 entries.Add(new VendorShopEntry(
                     itemId, item.Name.ExtractText(), (ushort)item.Icon,
-                    cost, currencyItemId, currencyName, [with(npcs)],
+                    cost, currencyItemId, currencyName, new(npcs),
                     VendorShopType.GrandCompanySeals, VendorCurrencyGroup.GrandCompanySeals));
             }
         }

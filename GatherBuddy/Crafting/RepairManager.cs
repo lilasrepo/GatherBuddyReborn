@@ -112,7 +112,7 @@ public static unsafe class RepairManager
                 }
 
                 var enpcsheet = Dalamud.GameData.Excel.GetSheet<ENpcBase>();
-                if (enpcsheet != null && enpcsheet.TryGetRow(obj.BaseId, out var enpc))
+                if (enpcsheet != null && enpcsheet.TryGetRow(obj.DataId, out var enpc))
                 {
                     if (FindRepairDataIndex(enpc) >= 0)
                     {

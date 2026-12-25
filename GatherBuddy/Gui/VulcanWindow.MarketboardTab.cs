@@ -108,7 +108,7 @@ public partial class VulcanWindow
         _mbFilterDirty = false;
         if (string.IsNullOrWhiteSpace(_mbSearch))
         {
-            _mbFilteredSnapshot = [with(_mbHistorySnapshot)];
+            _mbFilteredSnapshot = new(_mbHistorySnapshot);
             return;
         }
         var search = _mbSearch;

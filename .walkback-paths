@@ -1,0 +1,9 @@
+# RebornMaterial is upstream's UI library (LTS-FFXIV/RebornMaterial, LGPL-3.0). Upstream consumes it as a
+# net10-only NuGet package; TC vendors the source of tag 7.5.8.28 (df5c52e), retargeted to net9 / api13.
+# TC-side edits: TcApi13Compat.cs, SetPinned/SetClickthrough (Dalamud 13's IsPinned/IsClickthrough are
+# get-only), per-script Noto fonts in M3Fonts.cs, no window blur / top-most.
+# When upstream raises the package version, re-vendor from the matching tag and re-apply those.
+RebornMaterial/*
+
+# The SDK-10 compiler is required for C# 14 `extension` blocks; the TFM stays net9.0-windows.
+global.json

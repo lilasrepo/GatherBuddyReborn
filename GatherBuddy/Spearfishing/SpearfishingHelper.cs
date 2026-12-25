@@ -1,5 +1,4 @@
-﻿using Dalamud.Game.ClientState.Objects.Enums;
-using FFXIVClientStructs.FFXIV.Client.UI;
+using Dalamud.Game.ClientState.Objects.Enums;
 using GatherBuddy.Enums;
 using GatherBuddy.SeFunctions;
 using Lumina.Excel.Sheets;
@@ -35,7 +34,7 @@ public partial class SpearfishingHelper
         var baseNodes = spearfishingBases.ToFrozenDictionary();
 
         // Now we correspond all gathering nodes to their associated fishing spot.
-        SpearfishingSpots = [with(baseNodes.Count)];
+        SpearfishingSpots = new(baseNodes.Count);
         foreach (var point in points)
         {
             if (!baseNodes.TryGetValue(point.GatheringPointBase.RowId, out var node))
@@ -74,7 +73,7 @@ public partial class SpearfishingHelper
 
     // Given the current spot we can read the spearfish window and correspond fish to their speed and size.
     // This may result in more than one fish, but does so rarely. Unknown attributes are seen as valid for any attribute.
-    private static string Identify(FishingSpot? spot, AddonSpearFishing.FishInfo info)
+    private static string Identify(FishingSpot? spot, SpearfishWindow.Info info)
     {
         const string unknown = "Unknown Fish";
 
@@ -86,8 +85,8 @@ public partial class SpearfishingHelper
         var names = new List<string>();
         foreach (var f in spot.Items)
         {
-            if ((f.Speed == info.SpearfishSpeed || f.Speed == SpearfishSpeed.Unknown)
-             && (f.Size == info.SpearfishSize || f.Size == SpearfishSize.None))
+            if ((f.Speed == info.Speed || f.Speed == SpearfishSpeed.Unknown)
+             && (f.Size == info.Size || f.Size == SpearfishSize.None))
             {
                 names.Add(f.Name[GatherBuddy.Language]);
             }

@@ -13,7 +13,7 @@ public static class GatherableSources
 {
     private const uint CompanionLocationFlag = 0x40000000u;
 
-    private static readonly Dictionary<IGatherable, IReadOnlyList<ILocation>> CombinedLocations = [with(ReferenceEqualityComparer.Instance)];
+    private static readonly Dictionary<IGatherable, IReadOnlyList<ILocation>> CombinedLocations = new(ReferenceEqualityComparer.Instance);
 
     public static IGatherable Canonical(IGatherable item)
     {

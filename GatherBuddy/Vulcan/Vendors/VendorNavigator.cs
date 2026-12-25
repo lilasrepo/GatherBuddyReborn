@@ -1625,7 +1625,7 @@ public class VendorNavigator
         var bestDistance = float.MaxValue;
         foreach (var obj in Dalamud.Objects)
         {
-            if (obj.ObjectKind != ObjectKind.EventNpc || obj.BaseId != _target.NpcId || !obj.IsTargetable)
+            if (obj.ObjectKind != ObjectKind.EventNpc || obj.DataId != _target.NpcId || !obj.IsTargetable)
             {
                 continue;
             }
@@ -2001,9 +2001,18 @@ public class VendorNavigator
 
     private void StopPathing()
     {
-        if (VNavmesh.Enabled && VNavmesh.Path.IsRunning())
+        // porting-note(api13): on game exit vnavmesh unloads before GatherBuddyReborn, so this IPC throws
+        // IpcNotReadyError from Dispose -> VendorPurchaseManager.Stop, aborting the rest of Dispose (4 leaked hooks).
+        try
         {
-            VNavmesh.Path.Stop();
+            if (VNavmesh.Enabled && VNavmesh.Path.IsRunning())
+            {
+                VNavmesh.Path.Stop();
+            }
+        }
+        catch (Exception e)
+        {
+            GatherBuddy.Log.Debug($"vnavmesh unavailable while stopping vendor pathing: {e.Message}");
         }
 
         _landingWaypointCount = 0;
@@ -2271,7 +2280,7 @@ public class VendorNavigator
     private static bool IsAethernetSource(IGameObject obj)
         => obj.IsTargetable
         && (obj.ObjectKind == ObjectKind.Aetheryte
-         || IsKnownAethernetShardDataId(obj.BaseId));
+         || IsKnownAethernetShardDataId(obj.DataId));
 
     private static bool IsKnownAethernetShardDataId(uint dataId)
         => GetKnownAethernetShardDataIds().Contains(dataId);

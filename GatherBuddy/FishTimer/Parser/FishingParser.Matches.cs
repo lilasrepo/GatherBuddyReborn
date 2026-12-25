@@ -1,5 +1,4 @@
-﻿using Dalamud.Game;
-using Dalamud.Game.Chat;
+using Dalamud.Game;
 using Dalamud.Game.Text;
 using FFXIVClientStructs.FFXIV.Client.Game.WKS;
 using System.Text.RegularExpressions;
@@ -58,14 +57,14 @@ public partial class FishingParser
 
     private const XivChatType FishingMessage = (XivChatType)2243;
 
-    private unsafe void OnMessageDelegate(IHandleableChatMessage chatMessage)
+    private unsafe void OnMessageDelegate(XivChatType type, int timestamp, ref global::Dalamud.Game.Text.SeStringHandling.SeString sender, ref global::Dalamud.Game.Text.SeStringHandling.SeString message, ref bool isHandled)
     {
-        switch (chatMessage.LogKind)
+        switch (type)
         {
-            case XivChatType.Gathering:
+            case (XivChatType)2243:
             case XivChatType.GatheringSystemMessage:
                 {
-                    var text = chatMessage.Message.TextValue;
+                    var text = message.TextValue;
 
                     if (text.Contains(_regexes.Undiscovered))
                     {
@@ -83,7 +82,7 @@ public partial class FishingParser
                             var wks = WKSManager.Instance();
                             if (wks is not null)
                             {
-                                missionId = wks->State.CurrentMission.MissionUnitRowId;
+                                missionId = wks->CurrentMissionUnitRowId;
                                 GatherBuddy.Log.Verbose($"Loaded quest: {missionId.Value}");
                             }
                         }

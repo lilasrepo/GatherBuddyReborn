@@ -28,11 +28,11 @@ public unsafe class TurninWindow(AtkUnitBase* addon) : TreeListWindowBase(addon)
             }
 
             var rawType = item->UIntValues.Count > 0 ? item->UIntValues[0] : 0;
-            var itemType = (TreeListItemType)(rawType & 0xF);
+            var itemType = (AtkComponentTreeListItemType)(rawType & 0xF);
             GatherBuddy.Log.Debug($"[TurninWindow] Index {i}: RawType=0x{rawType:X}, MaskedType={itemType}, Label='{Labels[i]}'");
 
-            if (itemType == TreeListItemType.Group ||
-                itemType == TreeListItemType.SectionHeader)
+            if (itemType == AtkComponentTreeListItemType.CollapsibleGroupHeader ||
+                itemType == AtkComponentTreeListItemType.GroupHeader)
             {
                 GatherBuddy.Log.Debug($"[TurninWindow] Skipping group header");
                 continue;

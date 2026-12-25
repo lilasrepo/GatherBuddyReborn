@@ -1,7 +1,9 @@
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using GatherBuddy.Automation;
 using Lumina.Excel.Sheets;
-using ValueType = FFXIVClientStructs.FFXIV.Component.GUI.AtkValueType;
+using GatherBuddy.Plugin;
+using FFXIVClientStructs.FFXIV.Component.GUI;
+using ValueType = FFXIVClientStructs.FFXIV.Component.GUI.ValueType;
 
 namespace GatherBuddy.AutoGather.Collectables;
 

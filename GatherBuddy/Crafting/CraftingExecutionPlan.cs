@@ -104,10 +104,10 @@ public sealed class CraftingExecutionPlan
     {
         Version++;
         ResolvedPlan = resolvedPlan;
-        Materials = [with(resolvedPlan.Materials)];
-        Precrafts = [with(resolvedPlan.Precrafts)];
-        RetainerConsumedCraftables = [with(resolvedPlan.RetainerConsumedCraftables)];
-        IngredientDemands = [with(resolvedPlan.IngredientDemands)];
+        Materials = new(resolvedPlan.Materials);
+        Precrafts = new(resolvedPlan.Precrafts);
+        RetainerConsumedCraftables = new(resolvedPlan.RetainerConsumedCraftables);
+        IngredientDemands = new(resolvedPlan.IngredientDemands);
         OriginalRecipes = resolvedPlan.OriginalRecipes.ConvertAll(item => new CraftingListItem(item.RecipeId, item.Quantity)
         {
             IsOriginalRecipe = true,

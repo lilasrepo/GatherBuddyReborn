@@ -217,7 +217,7 @@ public partial class FishTimerWindow : Window, IDisposable
             _lureTime = int.MinValue;
         }
         else if (newMilliseconds < _milliseconds
-              || GatherBuddy.EventFramework.FishingState is FishingState.None or FishingState.PoleReady
+              || GatherBuddy.EventFramework.FishingState is FishingState.NotFishing or FishingState.PoleReady
               && GatherBuddy.Time.ServerTime >= _nextUptimeChange)
         {
             UpdateFish();
@@ -331,7 +331,7 @@ public partial class FishTimerWindow : Window, IDisposable
             return true;
         }
 
-        if (GatherBuddy.EventFramework.FishingState == FishingState.None)
+        if (GatherBuddy.EventFramework.FishingState == FishingState.NotFishing)
         {
             if (_spot != null)
             {

@@ -1,11 +1,11 @@
-﻿using FFXIVClientStructs.FFXIV.Client.Game.Event;
+using FFXIVClientStructs.FFXIV.Client.Game.Event;
 
 namespace GatherBuddy.SeFunctions;
 
 public sealed unsafe class EventFramework
 {
     public FishingEventHandler* FishingEventHandler
-        => FFXIVClientStructs.FFXIV.Client.Game.Event.EventFramework.Instance()->EventHandlerModule.FishingEventHandler;
+        => (FishingEventHandler*)FFXIVClientStructs.FFXIV.Client.Game.Event.EventFramework.Instance()->EventHandlerModule.FishingEventHandler;
 
     public uint? CurrentSwimBait
     {
@@ -19,10 +19,10 @@ public sealed unsafe class EventFramework
 
             return ptr->CurrentSelectedSwimBait switch
             {
-                0x00 when ptr->SwimBaitItemIds[0] != 0 => ptr->SwimBaitItemIds[0],
-                0x01 when ptr->SwimBaitItemIds[1] != 0 => ptr->SwimBaitItemIds[1],
-                0x02 when ptr->SwimBaitItemIds[2] != 0 => ptr->SwimBaitItemIds[2],
-                _ => null,
+                0x00 when ptr->SwimBaitId1 != 0 => ptr->SwimBaitId1,
+                0x01 when ptr->SwimBaitId2 != 0 => ptr->SwimBaitId2,
+                0x02 when ptr->SwimBaitId3 != 0 => ptr->SwimBaitId3,
+                _                                      => null,
             };
         }
     }
@@ -37,10 +37,10 @@ public sealed unsafe class EventFramework
 
         return idx switch
         {
-            0x00 when ptr->SwimBaitItemIds[0] != 0 => ptr->SwimBaitItemIds[0],
-            0x01 when ptr->SwimBaitItemIds[1] != 0 => ptr->SwimBaitItemIds[1],
-            0x02 when ptr->SwimBaitItemIds[2] != 0 => ptr->SwimBaitItemIds[2],
-            _ => null,
+            0x00 when ptr->SwimBaitId1 != 0 => ptr->SwimBaitId1,
+            0x01 when ptr->SwimBaitId2 != 0 => ptr->SwimBaitId2,
+            0x02 when ptr->SwimBaitId3 != 0 => ptr->SwimBaitId3,
+            _                                      => null,
         };
     }
 
@@ -55,9 +55,9 @@ public sealed unsafe class EventFramework
                 return 0;
             }
 
-            return (ptr->SwimBaitItemIds[0] != 0 ? 1 : 0)
-              + (ptr->SwimBaitItemIds[1] != 0 ? 1 : 0)
-              + (ptr->SwimBaitItemIds[2] != 0 ? 1 : 0);
+            return (ptr->SwimBaitId1 != 0 ? 1 : 0)
+              + (ptr->SwimBaitId2 != 0 ? 1 : 0)
+              + (ptr->SwimBaitId3 != 0 ? 1 : 0);
         }
     }
 
@@ -66,7 +66,7 @@ public sealed unsafe class EventFramework
         get
         {
             var ptr = FishingEventHandler;
-            return ptr != null ? ptr->State : FishingState.None;
+            return ptr != null ? ptr->State : FishingState.NotFishing;
         }
     }
 }

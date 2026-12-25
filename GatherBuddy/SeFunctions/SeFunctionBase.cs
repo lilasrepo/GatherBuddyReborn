@@ -1,3 +1,6 @@
+using Dalamud.Game;
+using System;
+using System.Runtime.InteropServices;
 using Dalamud.Hooking;
 using Dalamud.Plugin.Services;
 using System;

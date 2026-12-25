@@ -235,7 +235,7 @@ public class UserMacroLibrary
 
     public List<UserMacro> GetAllMacros()
     {
-        return [with(_macros)];
+        return new(_macros);
     }
 
     public void Save() => SaveToConfig();

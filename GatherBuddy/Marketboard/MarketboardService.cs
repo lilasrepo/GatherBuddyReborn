@@ -79,7 +79,7 @@ public sealed class MarketboardService : IDisposable
     {
         lock (_lock)
         {
-            return [with(_history)];
+            return new(_history);
         }
     }
 
@@ -213,7 +213,7 @@ public sealed class MarketboardService : IDisposable
 
         lock (_lock)
         {
-            ids = [with(_history)];
+            ids = new(_history);
             names = ids.ConvertAll(id => _names.TryGetValue(id, out var n) ? n : string.Empty);
             icons = ids.ConvertAll(id => _icons.TryGetValue(id, out var ic) ? ic : 0u);
             foreach (var id in ids)
@@ -276,7 +276,7 @@ public sealed class MarketboardService : IDisposable
                     continue;
                 }
 
-                if (dc.Region.RowId < 1 || dc.Region.RowId > 4)
+                if (dc.Region < 1 || dc.Region > 4)
                 {
                     continue;
                 }

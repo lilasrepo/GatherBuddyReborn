@@ -63,7 +63,7 @@ public class Table<T>
         Label = label;
         Items = items;
         Headers = headers;
-        FilteredItems = [with(Items.Count)];
+        FilteredItems = new(Items.Count);
         VisibleColumns = Headers.Length;
     }
 

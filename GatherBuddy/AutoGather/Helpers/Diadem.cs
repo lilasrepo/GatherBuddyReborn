@@ -1,4 +1,4 @@
-﻿using Dalamud.Game.ClientState.Conditions;
+using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.ClientState.Objects.Enums;
 using Dalamud.Plugin.Services;
 using GatherBuddy.Classes;
@@ -269,7 +269,7 @@ namespace GatherBuddy.AutoGather.Helpers
                         continue;
                     }
 
-                    var nodeId = obj.BaseId;
+                    var nodeId = obj.DataId;
                     if (nodeId < FirstNode || nodeId > LastNode)
                     {
                         continue;
@@ -312,7 +312,7 @@ namespace GatherBuddy.AutoGather.Helpers
         {
             foreach (var obj in Dalamud.Objects)
             {
-                if (obj.ObjectKind == ObjectKind.GatheringPoint && obj.BaseId == baseId && obj.IsTargetable)
+                if (obj.ObjectKind == ObjectKind.GatheringPoint && obj.DataId == baseId && obj.IsTargetable)
                 {
                     return true;
                 }

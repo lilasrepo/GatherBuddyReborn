@@ -1,4 +1,4 @@
-﻿using FFXIVClientStructs.FFXIV.Client.Enums;
+using FFXIVClientStructs.FFXIV.Client.Enums;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.Game.WKS;
@@ -11,12 +11,12 @@ public sealed class CurrentBait
     {
         get
         {
-            if (GameMain.Instance()->CurrentTerritoryIntendedUseId == TerritoryIntendedUse.CosmicExploration)
+            if (GameMain.Instance()->CurrentTerritoryIntendedUseId == (byte)TerritoryIntendedUse.CosmicExploration)
             {
                 var cosmicManager = WKSManager.Instance();
                 if (cosmicManager != null)
                 {
-                    return cosmicManager->State.FishingBait;
+                    return cosmicManager->FishingBait;
                 }
             }
 

@@ -37,7 +37,22 @@ namespace GatherBuddy.AutoGather
             return false;
         }
 
-        private static unsafe bool TryGetSpearfishingNodeState(IGameObject gameObject, out SpearfishingNodeState state)
+        // porting-note(api13): FFXIVClientStructs 6966 -- the CS the api13 reference set ships -- has no
+        // GatheringType / RowId / BaseRowId / RemainingCount on GatheringPointEventHandler (Cecil-verified:
+        // the struct holds only QuickGatheringEnabled / EventObjects / EventSceneModule / Info / IconId /
+        // Scene / LuaStatus / UnkString0-1 / GatheringEventHandler / VirtualTable, and the embedded
+        // GatheringEventHandler has none of the four either). Upstream builds against a newer CS, and there
+        // is no verified TC 7.20 offset for any of them, so the pointer walk is replaced rather than mirrored.
+        //
+        // Three of the four need no memory at all: the object's BaseId IS the GatheringPoint row -- upstream's
+        // own non-spearfishing branch in AutoGather.cs matches exactly that against FishingSpot.WorldPositions
+        // keys -- and the sheet yields the GatheringPointBase and the gathering type from there.
+        //
+        // RUNTIME-VERIFY: RemainingCount is approximated by IsTargetable. A depleted spearfishing node stops
+        // being targetable, and every call site already filters on IsTargetable, so the approximation only has
+        // to hold for "this node still has fish". If a depleted node is ever observed still targetable, this
+        // needs a real remaining-count source.
+        private static bool TryGetSpearfishingNodeState(IGameObject gameObject, out SpearfishingNodeState state)
         {
             state = default;
             if (gameObject.ObjectKind != DalamudObjectKind.GatheringPoint || gameObject.Address == nint.Zero)
@@ -45,30 +60,24 @@ namespace GatherBuddy.AutoGather
                 return false;
             }
 
-            var gatheringPoint = (GatheringPointObject*)gameObject.Address;
-            return TryReadSpearfishingNodeState(gatheringPoint->Impl, out state)
-                || TryReadSpearfishingNodeState(&gatheringPoint->ObjectImplBase, out state)
-                || TryReadSpearfishingNodeState((GatheringPointObject.GatheringPointObjectImplBase*)&gatheringPoint->ObjectImpl, out state);
-        }
-
-        private static unsafe bool TryReadSpearfishingNodeState(
-            GatheringPointObject.GatheringPointObjectImplBase* implementation,
-            out SpearfishingNodeState state)
-        {
-            state = default;
-            if (implementation == null || implementation->EventHandler == null)
+            var rowId = gameObject.DataId;
+            if (rowId == 0)
             {
                 return false;
             }
 
-            var handler = implementation->EventHandler;
-            if ((byte)handler->GatheringType is not (4 or 5))
+            var points = Dalamud.GameData.GetExcelSheet<Lumina.Excel.Sheets.GatheringPoint>();
+            if (points == null || !points.TryGetRow(rowId, out var point))
             {
                 return false;
             }
 
-            state = new SpearfishingNodeState(handler->RowId, handler->BaseRowId, handler->RemainingCount);
-            return state.RowId != 0 || state.BaseRowId != 0;
+            var pointBase = point.GatheringPointBase;
+            if (pointBase.RowId == 0 || pointBase.Value.GatheringType.RowId is not (4 or 5))
+                return false;
+
+            state = new SpearfishingNodeState(rowId, pointBase.RowId, gameObject.IsTargetable ? (byte)1 : (byte)0);
+            return true;
         }
 
         private static bool MatchesSpearfishingSpot(FishingSpot spot, SpearfishingNodeState state)

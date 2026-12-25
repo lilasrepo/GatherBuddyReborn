@@ -349,7 +349,7 @@ public partial class Interface
                 var aetheryte = item.Uptime.Item1.ClosestAetheryte;
                 if (aetheryte == null)
                 {
-                    ImGui.Text("None");
+                    ImGui.Text(TcLoc.T("None"));
                     return;
                 }
 
@@ -543,7 +543,7 @@ public partial class Interface
             public override void DrawColumn(ExtendedFish item, int _)
             {
                 using (var color = ImRaii.PushColor(ImGuiCol.Text, Ui.TextColor(ColorId.HighlightText.Value()),
-                           _plugin.FishRecorder.LastState != FishingState.None && item.Uptime.Item1.Id == _plugin.FishRecorder.Record.SpotId))
+                           _plugin.FishRecorder.LastState != FishingState.NotFishing && item.Uptime.Item1.Id == _plugin.FishRecorder.Record.SpotId))
                 {
                     if (ImGui.Selectable(ToName(item)))
                     {

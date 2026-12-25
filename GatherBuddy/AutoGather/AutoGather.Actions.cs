@@ -199,7 +199,7 @@ namespace GatherBuddy.AutoGather
             }
         }
 
-        public FishingState LastState = FishingState.None;
+        public FishingState LastState = FishingState.NotFishing;
 
         private unsafe void DoFishingTasks(GatherTarget target)
         {
@@ -298,7 +298,7 @@ namespace GatherBuddy.AutoGather
             {
                 switch (state)
                 {
-                    case FishingState.None:
+                    case FishingState.NotFishing:
                     case FishingState.PoleReady:
                     HandleReady(target, state);
                     break;

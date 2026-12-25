@@ -44,10 +44,10 @@ public class AutoGatherList
     public AutoGatherList Clone()
         => new()
         {
-            items = [with(items)],
-            quantities = [with(quantities)],
-            preferredLocations = [with(preferredLocations)],
-            enabledItems = [with(enabledItems)],
+            items = new(items),
+            quantities = new(quantities),
+            preferredLocations = new(preferredLocations),
+            enabledItems = new(enabledItems),
             Name = Name,
             Description = Description,
             FolderPath = FolderPath,
@@ -283,7 +283,7 @@ public class AutoGatherList
         //Migrate Individual Enabled
         if (cfg.EnabledItems == null || cfg.EnabledItems.Count == 0)
         {
-            cfg.EnabledItems = [with(cfg.ItemIds.Length)];
+            cfg.EnabledItems = new(cfg.ItemIds.Length);
             foreach (var item in cfg.ItemIds)
             {
                 cfg.EnabledItems[item] = true;
@@ -300,10 +300,10 @@ public class AutoGatherList
             Enabled = cfg.Enabled,
             Fallback = cfg.Fallback,
             RemoveCompletedItems = cfg.RemoveCompletedItems,
-            items = [with(cfg.ItemIds.Length)],
-            quantities = [with(cfg.ItemIds.Length)],
-            preferredLocations = [with(cfg.PrefferedLocations.Count)],
-            enabledItems = [with(cfg.EnabledItems.Count)],
+            items = new(cfg.ItemIds.Length),
+            quantities = new(cfg.ItemIds.Length),
+            preferredLocations = new(cfg.PrefferedLocations.Count),
+            enabledItems = new(cfg.EnabledItems.Count),
         };
         var changes = false;
         foreach (var itemId in cfg.ItemIds)

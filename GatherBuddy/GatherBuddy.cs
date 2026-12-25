@@ -117,7 +117,7 @@ public partial class GatherBuddy : IDalamudPlugin
     //    internal readonly WotsitIpc Wotsit;
 
     public GatherBuddy(IDalamudPluginInterface pluginInterface)
-    {
+    { TcMenu.Init(pluginInterface);
         try
         {
             Dalamud.Initialize(pluginInterface);
@@ -330,7 +330,7 @@ public partial class GatherBuddy : IDalamudPlugin
                 {
                     if (obj.ObjectKind == ObjectKind.GatheringPoint)
                     {
-                        WorldData.AddLocation(obj.BaseId, obj.Position);
+                        WorldData.AddLocation(obj.DataId, obj.Position);
                     }
                     else if (obj is IPlayerCharacter player)
                     {
@@ -341,7 +341,7 @@ public partial class GatherBuddy : IDalamudPlugin
                         }
 
                         if (character->Mode == FFXIVClientStructs.FFXIV.Client.Game.Character.CharacterModes.Gathering
-                            && character->MoveController.MovementState != FFXIVClientStructs.FFXIV.Client.Game.Character.MovementStateOptions.Flying)
+                            && character->MovementState != FFXIVClientStructs.FFXIV.Client.Game.Character.MovementStateOptions.Flying)
                         {
                             var target = player.TargetObject;
                             if (target != null && target.ObjectKind == ObjectKind.GatheringPoint)

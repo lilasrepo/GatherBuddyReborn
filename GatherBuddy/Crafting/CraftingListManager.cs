@@ -8,7 +8,7 @@ namespace GatherBuddy.Crafting;
 public class CraftingListManager
 {
     private List<CraftingListDefinition> _lists = [];
-    private readonly HashSet<string> _folders = [with(StringComparer.OrdinalIgnoreCase)];
+    private readonly HashSet<string> _folders = new(StringComparer.OrdinalIgnoreCase);
 
     public IReadOnlyList<CraftingListDefinition> Lists => _lists.AsReadOnly();
     public bool HasFolders => GetKnownFolderPaths().Count != 0;
@@ -761,7 +761,7 @@ public class CraftingListManager
             if (!hasCanonicalQualitySettings)
             {
                 item.CraftSettings ??= new RecipeCraftSettings();
-                item.CraftSettings.IngredientPreferences = [with(item.IngredientPreferences)];
+                item.CraftSettings.IngredientPreferences = new(item.IngredientPreferences);
                 changed = true;
             }
 

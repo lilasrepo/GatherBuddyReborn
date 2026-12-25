@@ -332,7 +332,7 @@ public partial class AutoGather
 
         var startDelay = _autoHookFallbackActive
             ? AutoHookFallbackCastDelay
-            : state == FishingState.None
+            : state == FishingState.NotFishing
                 ? AutoHookIdleStartDelay
                 : AutoHookPoleReadyStartDelay;
         if (now - _autoHookIdleSince < startDelay)

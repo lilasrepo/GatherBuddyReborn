@@ -1,4 +1,4 @@
-﻿using Dalamud.Game;
+using Dalamud.Game;
 using Dalamud.Game.ClientState.Statuses;
 using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
@@ -38,7 +38,7 @@ public partial class FishRecorder
 
     public readonly FishingParser Parser;
     internal CatchSteps Step = 0;
-    internal FishingState LastState = FishingState.None;
+    internal FishingState LastState = FishingState.NotFishing;
     internal readonly Stopwatch Timer = new();
     internal readonly Stopwatch LureTimer = new();
     private byte _currentLureStack;
@@ -337,7 +337,7 @@ public partial class FishRecorder
         }
         TimedSave();
         var state = GatherBuddy.EventFramework.FishingState;
-        if (state != FishingState.None)
+        if (state != FishingState.NotFishing)
         {
             UpdateLureStatus();
         }
@@ -352,14 +352,14 @@ public partial class FishRecorder
             case FishingState.Bite:
             OnBite();
             break;
-            case FishingState.Hooking:
+            case FishingState.Reeling:
             Step |= CatchSteps.FishReeled;
             break;
             case FishingState.PoleReady:
-            case FishingState.Quitting:
+            case FishingState.Quit:
             OnFishingStop();
             break;
-            case FishingState.PullingPoleIn:
+            case FishingState.PullPoleIn:
             Step |= CatchSteps.NoMoreHook;
             break;
         }

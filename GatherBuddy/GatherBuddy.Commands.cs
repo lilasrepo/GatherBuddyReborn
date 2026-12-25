@@ -1,3 +1,4 @@
+using RebornMaterial;
 using Dalamud.Game.Command;
 using Dalamud.Game.Text.SeStringHandling;
 using GatherBuddy.Config.Settings;
@@ -158,7 +159,7 @@ public partial class GatherBuddy
         {
             foreach (var window in WindowSystem.Windows)
             {
-                window.IsPinned = false;
+                window.SetPinned(false);
             }
 
             Communicator.Print("Disabled pinning on all GatherBuddy windows.");
@@ -169,7 +170,7 @@ public partial class GatherBuddy
         {
             foreach (var window in WindowSystem.Windows)
             {
-                window.IsClickthrough = false;
+                window.SetClickthrough(false);
             }
 
             Communicator.Print("Disabled clickthrough on all GatherBuddy windows.");

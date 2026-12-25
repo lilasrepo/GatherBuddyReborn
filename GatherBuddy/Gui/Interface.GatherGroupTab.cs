@@ -146,7 +146,7 @@ public partial class Interface
         public int NewItemIdx = 0;
 
         private bool _itemPerMinuteDirty = true;
-        private readonly List<short> _itemPerMinute = [with(24)];
+        private readonly List<short> _itemPerMinute = new(24);
 
         public void SetDirty()
             => _itemPerMinuteDirty = true;
@@ -224,7 +224,7 @@ public partial class Interface
         ImGui.AlignTextToFramePadding();
         using (M3Text.Push(M3TextStyle.Muted))
         {
-            ImGui.TextUnformatted("from");
+            ImGui.TextUnformatted(TcLoc.T("from"));
         }
 
         ImGui.SameLine();
@@ -232,7 +232,7 @@ public partial class Interface
         ImGui.SameLine();
         using (M3Text.Push(M3TextStyle.Muted))
         {
-            ImGui.TextUnformatted("to");
+            ImGui.TextUnformatted(TcLoc.T("to"));
         }
 
         ImGui.SameLine();

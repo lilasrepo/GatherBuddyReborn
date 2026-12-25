@@ -270,7 +270,7 @@ public partial class Interface
             var matches = Regex.Matches(clipboardText, @"\b(\d+)x\s(.+)\b");
             Dictionary<ReadOnlySeString, uint>? diademItems = null;
             Lumina.Excel.ExcelSheet<Lumina.Excel.Sheets.Item>? itemSheet = null;
-            Dictionary<string, IGatherable> normalItems = [with(GatherBuddy.GameData.Gatherables.Count + GatherBuddy.GameData.Fishes.Count)];
+            Dictionary<string, IGatherable> normalItems = new(GatherBuddy.GameData.Gatherables.Count + GatherBuddy.GameData.Fishes.Count);
             foreach (var gatherableItem in GatherBuddy.GameData.Gatherables.Values)
             {
                 normalItems[gatherableItem.Name[GatherBuddy.Language]] = gatherableItem;

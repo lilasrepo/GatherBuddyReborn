@@ -227,7 +227,7 @@ public partial class Interface
                     using var tt = ImRaii.Tooltip();
                     ImGui.TextUnformatted($"{record.TimeStamp}");
                     var et = record.TimeStamp.ConvertToEorzea().RoundToSecond();
-                    ImGui.TextUnformatted($"{et.CurrentHour:D2}:{et.CurrentMinute:D2}:{et.CurrentSecond:D2} ET");
+                    ImGui.TextUnformatted(TcLoc.T($"{et.CurrentHour:D2}:{et.CurrentMinute:D2}:{et.CurrentSecond:D2} ET"));
                 }
             }
         }

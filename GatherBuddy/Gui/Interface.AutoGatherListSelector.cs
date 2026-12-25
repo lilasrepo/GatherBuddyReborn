@@ -222,7 +222,7 @@ public partial class Interface
 
             _dragged = path;
             ImGui.SetDragDropPayload(TreeDragDropLabel, []);
-            ImGui.TextUnformatted(path is FileSystem<AutoGatherList>.Leaf leaf ? $"Moving {CheckUnnamed(leaf.Value.Name)}" : $"Moving folder {path.Name}");
+            ImGui.TextUnformatted(path is FileSystem<AutoGatherList>.Leaf leaf ? TcLoc.T($"Moving {CheckUnnamed(leaf.Value.Name)}") : TcLoc.T($"Moving folder {path.Name}"));
         }
 
         private static bool IsDropping(string label)

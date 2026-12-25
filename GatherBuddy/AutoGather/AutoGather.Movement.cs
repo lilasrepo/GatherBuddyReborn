@@ -143,14 +143,14 @@ namespace GatherBuddy.AutoGather
                         }
                         else
                         {
-                            Navigate(gameObject.Position, false, nodeId: gameObject.BaseId);
+                            Navigate(gameObject.Position, false, nodeId: gameObject.DataId);
                         }
                     }
                 }
             }
             else
             {
-                Navigate(gameObject.Position, ShouldFly(gameObject.Position), nodeId: gameObject.BaseId);
+                Navigate(gameObject.Position, ShouldFly(gameObject.Position), nodeId: gameObject.DataId);
             }
         }
 
@@ -187,16 +187,16 @@ namespace GatherBuddy.AutoGather
 
                 if (!Dalamud.Conditions[ConditionFlag.Diving])
                 {
-                    TaskManager.Enqueue(() => { if (!Dalamud.Conditions[ConditionFlag.Gathering]) { Navigate(gameObject.Position, false, nodeId: gameObject.BaseId); } });
+                    TaskManager.Enqueue(() => { if (!Dalamud.Conditions[ConditionFlag.Gathering]) { Navigate(gameObject.Position, false, nodeId: gameObject.DataId); } });
                 }
             }
             else if (hSeparation < Math.Max(GatherBuddy.Config.AutoGatherConfig.MountUpDistance, 5))
             {
-                Navigate(gameObject.Position, false, nodeId: gameObject.BaseId);
+                Navigate(gameObject.Position, false, nodeId: gameObject.DataId);
             }
             else
             {
-                Navigate(gameObject.Position, ShouldFly(gameObject.Position), nodeId: gameObject.BaseId);
+                Navigate(gameObject.Position, ShouldFly(gameObject.Position), nodeId: gameObject.DataId);
             }
         }
 
@@ -325,7 +325,7 @@ namespace GatherBuddy.AutoGather
                 var waypoints = VNavmesh.Path.ListWaypoints();
                 // Remove waypoints that are too close.
                 var skip = 0;
-                while (skip < waypoints.Count && Vector2.DistanceSquared(player.AsVector2(), waypoints[skip].AsVector2()) < 16f)
+                while (skip < waypoints.Count && Vector2.DistanceSquared(player.AsVector2Compat(), waypoints[skip].AsVector2Compat()) < 16f)
                 {
                     skip++;
                 }
@@ -546,7 +546,7 @@ namespace GatherBuddy.AutoGather
                 && nodeId.HasValue
                 && AutoOffsets.TryGetRandomOffset(nodeId.Value, destination, player, out var offset))
             {
-                GatherBuddy.Log.Debug($"Using auto-offset for node {nodeId.Value}: {offset}. Distance to node: {Vector2.Distance(offset.ToVector2(), destination.ToVector2()):F2}y, angle: {Math.Acos(Vector2.Dot(Vector2.Normalize((player - destination).ToVector2()), Vector2.Normalize((offset - destination).ToVector2()))) * 180.0 / Math.PI:F1}°");
+                GatherBuddy.Log.Debug($"Using auto-offset for node {nodeId.Value}: {offset}. Distance to node: {Vector2.Distance(offset.ToVector2(), destination.ToVector2()):F2}y, angle: {Math.Acos(Vector2.Dot(Vector2.Normalize((player - destination).ToVector2()), Vector2.Normalize((offset - destination).ToVector2()))) * 180.0 / Math.PI:F1}Â°");
                 return offset;
             }
 

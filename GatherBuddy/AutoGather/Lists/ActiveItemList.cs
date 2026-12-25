@@ -282,7 +282,7 @@ namespace GatherBuddy.AutoGather.Lists
                     continue;
                 }
 
-                prioritizedFish ??= [with(5)];
+                prioritizedFish ??= new(5);
                 prioritizedFish.Add($"{target.Item.Name[GatherBuddy.Language]} ({FormatFishTimingForDebug(target, now)})");
                 if (prioritizedFish.Count == 5)
                 {

@@ -1,4 +1,4 @@
-﻿using GatherBuddy.Alarms;
+using GatherBuddy.Alarms;
 using GatherBuddy.GatherGroup;
 using GatherBuddy.Interfaces;
 using GatherBuddy.Plugin;
@@ -133,7 +133,7 @@ public class GatherWindowPreset
     {
         Name = group.Name;
         Description = group.Description;
-        Items = [with(group.Nodes.Count)];
+        Items = new(group.Nodes.Count);
         foreach (var n in group.Nodes)
         {
             Add(n.Item);
@@ -144,7 +144,7 @@ public class GatherWindowPreset
     {
         Name = group.Name;
         Description = group.Description;
-        Items = [with(group.Alarms.Count)];
+        Items = new(group.Alarms.Count);
         foreach (var n in group.Alarms)
         {
             Add(n.Item);

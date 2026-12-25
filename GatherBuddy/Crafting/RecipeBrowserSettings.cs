@@ -66,7 +66,7 @@ public class RecipeCraftSettings
             ManualItemId = ManualItemId,
             SquadronManualMode = SquadronManualMode,
             SquadronManualItemId = SquadronManualItemId,
-            IngredientPreferences = [with(IngredientPreferences)],
+            IngredientPreferences = new(IngredientPreferences),
             UseAllNQ = UseAllNQ,
             SelectedMacroId = SelectedMacroId,
             MacroMode = MacroMode,

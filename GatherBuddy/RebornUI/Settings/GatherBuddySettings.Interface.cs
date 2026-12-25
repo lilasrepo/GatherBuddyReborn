@@ -35,7 +35,7 @@ internal sealed partial class GatherBuddySettings
                     var pinned = _interface.IsPinned;
                     if (M3Widgets.RowSwitch(Loc.T("Pin window"), ref pinned, Loc.T("Locks the window in place and keeps Escape from closing it.")))
                     {
-                        _interface.IsPinned = pinned;
+                        _interface.SetPinned(pinned);
                     }
                 }),
                 Custom("Clickthrough", () =>
@@ -44,7 +44,7 @@ internal sealed partial class GatherBuddySettings
                     if (M3Widgets.RowSwitch(Loc.T("Clickthrough"), ref clickthrough,
                             Loc.T("Lets clicks pass through the window. Use the top-right toggle to turn it back off.")))
                     {
-                        _interface.IsClickthrough = clickthrough;
+                        _interface.SetClickthrough(clickthrough);
                     }
                 }),
                 Custom("Window opacity", () =>
@@ -235,8 +235,8 @@ internal sealed partial class GatherBuddySettings
             return;
         }
 
-        _interface.IsPinned = false;
-        _interface.IsClickthrough = false;
+        _interface.SetPinned(false);
+        _interface.SetClickthrough(false);
         _interface.IsTopMost = false;
         _interface.BgAlpha = null;
         _interface.WindowOpacity = null;

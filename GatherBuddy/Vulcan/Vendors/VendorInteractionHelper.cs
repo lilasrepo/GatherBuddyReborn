@@ -14,7 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using DalamudObjectKind = global::Dalamud.Game.ClientState.Objects.Enums.ObjectKind;
-using ValueType = FFXIVClientStructs.FFXIV.Component.GUI.AtkValueType;
+using ValueType = FFXIVClientStructs.FFXIV.Component.GUI.ValueType;
 
 namespace GatherBuddy.Vulcan.Vendors;
 
@@ -1267,7 +1267,7 @@ public static class VendorInteractionHelper
         var bestDistance = float.MaxValue;
         foreach (var obj in Dalamud.Objects)
         {
-            if (obj.ObjectKind != DalamudObjectKind.EventNpc || obj.BaseId != target.NpcId || !obj.IsTargetable)
+            if (obj.ObjectKind != DalamudObjectKind.EventNpc || obj.DataId != target.NpcId || !obj.IsTargetable)
             {
                 continue;
             }

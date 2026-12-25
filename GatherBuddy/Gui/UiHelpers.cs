@@ -150,7 +150,7 @@ public partial class Interface
         var uptimes = GatherBuddy.UptimeManager.GetUpcomingUptimes(item, GatherBuddy.Config.UpcomingUptimesCount);
         if (uptimes.Count <= 0)
         {
-            ImGui.TextUnformatted($"{uptime.Start}\n{uptime.End}\n{uptime.DurationString()}\n\nLoading the next {GatherBuddy.Config.UpcomingUptimesCount} windows...");
+            ImGui.TextUnformatted(TcLoc.T($"{uptime.Start}\n{uptime.End}\n{uptime.DurationString()}\n\nLoading the next {GatherBuddy.Config.UpcomingUptimesCount} windows..."));
             return;
         }
 
@@ -192,7 +192,7 @@ public partial class Interface
             ImGui.TextUnformatted(startDate.ToString("HH:mm", CultureInfo.InvariantCulture));
 
             ImGui.TableNextColumn();
-            ImGui.TextUnformatted(now < time.Start ? new TimeInterval(now, time.Start).DurationString(true) : "Active");
+            ImGui.TextUnformatted(now < time.Start ? new TimeInterval(now, time.Start).DurationString(true) : TcLoc.T("Active"));
 
             ImGui.TableNextColumn();
             ImGui.TextUnformatted(time.DurationString(true));
@@ -345,7 +345,7 @@ public partial class Interface
 
         using (ImRaii.PushFont(M3.TitleMedium))
         {
-            ImGui.TextUnformatted("Getting around the tables");
+            ImGui.TextUnformatted(TcLoc.T("Getting around the tables"));
         }
 
         ImGui.Dummy(new Vector2(width, M3.Space1));

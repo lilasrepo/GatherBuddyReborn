@@ -358,7 +358,7 @@ public class Executor
         Dalamud.ClientState.TerritoryChanged += DoWaymarkOnArrival;
         return;
 
-        void DoWaymarkOnArrival(uint t)
+        void DoWaymarkOnArrival(ushort t)
         {
             if (territory == t)
             {

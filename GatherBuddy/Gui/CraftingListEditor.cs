@@ -2167,13 +2167,13 @@ public class CraftingListEditor
         return new MaterialCacheSnapshot
         {
             Hash = hash,
-            Materials = [with(plan.Materials)],
+            Materials = new(plan.Materials),
             PrecraftMaterials = precraftMaterials,
-            IngredientDemands = [with(plan.IngredientDemands)],
+            IngredientDemands = new(plan.IngredientDemands),
             CraftMaterialDemands = BuildCraftPanelDemands(plan, precraftMaterials),
-            DisplayMaterials = [with(displayPlan.Materials)],
+            DisplayMaterials = new(displayPlan.Materials),
             DisplayPrecraftMaterials = displayPrecraftMaterials,
-            DisplayIngredientDemands = [with(displayPlan.IngredientDemands)],
+            DisplayIngredientDemands = new(displayPlan.IngredientDemands),
             DisplayCraftMaterialDemands = BuildCraftPanelDemands(displayPlan, displayPrecraftMaterials, planningList.Recipes),
         };
     }

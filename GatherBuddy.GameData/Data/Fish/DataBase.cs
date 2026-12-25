@@ -20,7 +20,7 @@ public static partial class Fish
             return fish;
         }
 
-        data.Log.Error($"Could not find fish {id}.");
+        data.Log.Verbose($"Could not find fish {id}.");
         return null;
     }
 
@@ -40,7 +40,7 @@ public static partial class Fish
         }
         catch (Exception e)
         {
-            data.Log.Error(e.Message);
+            data.Log.Verbose(e.Message);
         }
 
         return fish;
@@ -62,7 +62,7 @@ public static partial class Fish
         }
         catch (Exception e)
         {
-            data.Log.Error(e.Message);
+            data.Log.Verbose(e.Message);
         }
 
         return fish;
@@ -106,7 +106,7 @@ public static partial class Fish
         }
         catch (Exception e)
         {
-            data.Log.Error(e.Message);
+            data.Log.Verbose(e.Message);
         }
 
         return fish;
@@ -152,7 +152,7 @@ public static partial class Fish
         }
         catch (Exception e)
         {
-            data.Log.Error(e.Message);
+            data.Log.Verbose(e.Message);
         }
 
         return fish;
@@ -185,7 +185,7 @@ public static partial class Fish
         }
         catch (Exception e)
         {
-            data.Log.Error(e.Message);
+            data.Log.Verbose(e.Message);
         }
 
         return fish;
@@ -219,7 +219,7 @@ public static partial class Fish
         }
         catch (Exception e)
         {
-            data.Log.Error(e.Message);
+            data.Log.Verbose(e.Message);
         }
 
         return fish;

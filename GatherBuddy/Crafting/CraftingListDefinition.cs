@@ -116,7 +116,7 @@ public class CraftingListDefinition
                     Skipping = recipe.Options.Skipping,
                     NQOnly = recipe.Options.NQOnly,
                 },
-                IngredientPreferences = [with(recipe.IngredientPreferences)],
+                IngredientPreferences = new(recipe.IngredientPreferences),
                 ConsumableOverrides = recipe.ConsumableOverrides.Clone(),
                 IsOriginalRecipe = recipe.IsOriginalRecipe,
                 CraftSettings = recipe.CraftSettings?.Clone(),
@@ -145,10 +145,10 @@ public class CraftingListDefinition
         return snapshot;
     }
 
-    public Dictionary<uint, int> ListMaterials() => [with(CreatePlan().Materials)];
+    public Dictionary<uint, int> ListMaterials() => new(CreatePlan().Materials);
 
     public Dictionary<uint, int> ListPrecrafts()
-        => [with(CreatePlan().Precrafts)];
+        => new(CreatePlan().Precrafts);
 
     public void AddRecipe(uint recipeId, int quantity)
     {

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -108,7 +108,7 @@ namespace GatherBuddy.CustomInfo
                 }
                 else
                 {
-                    existingData[kvp.Key] = [with(kvp.Value)];
+                    existingData[kvp.Key] = new(kvp.Value);
                 }
             }
 

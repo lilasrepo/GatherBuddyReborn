@@ -1,4 +1,4 @@
-﻿using Dalamud.Game;
+using Dalamud.Game;
 using System;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
@@ -22,7 +22,12 @@ public partial class FishingParser
                 ClientLanguage.German => German.Value,
                 ClientLanguage.French => French.Value,
                 ClientLanguage.Japanese => Japanese.Value,
-                _ => throw new InvalidEnumArgumentException(),
+                // porting-note(api13): the TC client reports ClientLanguage.TraditionalChinese(7) now that
+                // api13 added it; under api12 it reported ChineseSimplified(4). The old throw fired during
+                // parser construction. Never throw here -- fall back to English so the plugin still loads.
+                ClientLanguage.ChineseTraditional or ClientLanguage.TraditionalChinese => TraditionalChinese.Value,
+                ClientLanguage.ChineseSimplified => ChineseSimplified.Value,
+                _                       => English.Value,
             };
         }
 
@@ -59,6 +64,22 @@ public partial class FishingParser
             AreaDiscovered = new Regex(@"釣り手帳に新しい釣り場「(?<FishingSpot>.+)」の情報を記録した！", RegexOptions.Compiled | RegexOptions.NonBacktracking | RegexOptions.ExplicitCapture),
             Mooch = new Regex(@"は釣り上げた.+を慎重に投げ込み、泳がせ釣りを試みた。", RegexOptions.Compiled | RegexOptions.NonBacktracking | RegexOptions.ExplicitCapture),
             Undiscovered = "未知の釣り場",
+        });
+        private static readonly Lazy<Regexes> ChineseSimplified = new(() => new Regexes
+        {
+            Cast = new Regex(@"在(?<FishingSpot>.+)甩出了鱼线开始钓鱼。", RegexOptions.Compiled),
+            AreaDiscovered = new Regex(@"将新钓场「(?<FishingSpot>.+)」记录到了钓鱼笔记中！", RegexOptions.Compiled),
+            Mooch = new Regex(@"开始利用上钩的.+尝试以小钓大。", RegexOptions.Compiled),
+            Undiscovered = "未发现的钓场",
+        });
+
+        // porting-note(TC): text of the TC sheets -- LogMessage 1110 / 1115 / 1121, PlaceName 950.
+        private static readonly Lazy<Regexes> TraditionalChinese = new(() => new Regexes
+        {
+            Cast = new Regex(@"在(?<FishingSpot>.+)甩出了魚線開始釣魚。", RegexOptions.Compiled),
+            AreaDiscovered = new Regex(@"將新釣場「(?<FishingSpot>.+)」記錄到了釣魚筆記中！", RegexOptions.Compiled),
+            Mooch = new Regex(@"開始利用上鉤的.+嘗試以小釣大。", RegexOptions.Compiled),
+            Undiscovered = "未知釣場",
         });
         // @formatter:on
     }

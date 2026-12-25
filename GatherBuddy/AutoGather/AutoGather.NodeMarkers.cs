@@ -149,7 +149,7 @@ public partial class AutoGather
                 continue;
             }
 
-            var key = (obj.BaseId, obj.Position);
+            var key = (obj.DataId, obj.Position);
             if (!knownSpawns.Contains(key))
             {
                 continue;

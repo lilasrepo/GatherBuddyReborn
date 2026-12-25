@@ -661,7 +661,7 @@ public partial class Configuration : IPluginConfiguration
             VendorBuyLists.Add(new VendorBuyListDefinition
             {
                 Name = "Default",
-                Entries = [with(legacyVendorBuyListEntries)],
+                Entries = new(legacyVendorBuyListEntries),
             });
             changed = true;
         }
