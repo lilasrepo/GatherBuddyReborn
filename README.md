@@ -15,7 +15,8 @@
 
 | 插件 | 用途 | 必要 |
 |---|---|---|
-| [vnavmesh](https://github.com/lilasrepo/ffxiv_navmesh) | 自動採集時必須安裝 | 否 |
+| [MappingTheRealm](https://github.com/lilasrepo/MappingTheRealm) | 自動採集時的移動，和 vnavmesh 擇一；兩個都安裝時預設用這個 | 否 |
+| [vnavmesh](https://github.com/lilasrepo/ffxiv_navmesh) | 自動採集時的移動，和 MappingTheRealm 擇一 | 否 |
 
 ## 安裝
 
