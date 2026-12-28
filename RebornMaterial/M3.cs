@@ -341,7 +341,7 @@ public static class M3
 
 	private static ImFontPtr SizedFont(float size)
 	{
-		return M3Fonts.GetFont(size * TextScale * ImGuiHelpers.GlobalScale);
+		return M3Fonts.GetFont(size * TextScale);
 	}
 
 	public static ImFontPtr Font(M3TypeRole role)
