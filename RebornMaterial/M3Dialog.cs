@@ -23,11 +23,14 @@ public static class M3Dialog
 
 	public static Scope Begin(string id, string headline, string? supporting = null, FontAwesomeIcon icon = FontAwesomeIcon.None, float width = 360f, bool dismissible = true)
 	{
-		var s = M3.Scheme;
 		var scale = M3.Scale;
 
 		ImGui.SetNextWindowSizeConstraints(new Vector2(width * scale, 0f), new Vector2(MathF.Max(width, 560f) * scale, 720f * scale));
 		KeepOnTop();
+
+		var previousOpacity = M3.SwapWindowOpacity(1f);
+		var s = M3.Scheme;
+		PushOpaque(s);
 
 		bool open;
 		using (ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, new Vector2(24f, 24f) * scale)
@@ -38,6 +41,7 @@ public static class M3Dialog
 
 		if (!open)
 		{
+			PopOpaque(previousOpacity);
 			return default;
 		}
 
@@ -87,7 +91,29 @@ public static class M3Dialog
 		}
 
 		ImGui.Dummy(new Vector2(0f, 8f * scale));
-		return new Scope(true);
+		return new Scope(true, previousOpacity);
+	}
+
+	private static void PushOpaque(M3Scheme scheme)
+	{
+		ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 1f);
+		ImGui.PushStyleColor(ImGuiCol.PopupBg, M3.Alpha(scheme.SurfaceContainerHigh, 1f));
+		ImGui.PushStyleColor(ImGuiCol.Text, M3.TextColor(scheme.OnSurface));
+		ImGui.PushStyleColor(ImGuiCol.TextDisabled, M3.TextColor(scheme.OnSurfaceVariant, M3.DisabledContent));
+	}
+
+	private static void PopOpaque(float previousOpacity)
+	{
+		ImGui.PopStyleColor(3);
+		ImGui.PopStyleVar();
+		_ = M3.SwapWindowOpacity(previousOpacity);
+	}
+
+	private static unsafe void KeepDimBehind()
+	{
+		ImGui.PushFont(default);
+		ImGui.GetWindowDrawList().PushTextureID(ImGui.GetDrawListSharedData().TexIdCommon);
+		ImGui.PopFont();
 	}
 
 	private static unsafe void KeepOnTop()
@@ -217,7 +243,7 @@ public static class M3Dialog
 			&& !ImGui.IsAnyItemActive() && !ImGui.GetIO().WantTextInput;
 	}
 
-	public struct Scope(bool open) : IDisposable
+	public struct Scope(bool open, float previousOpacity = 1f) : IDisposable
 	{
 		private bool _disposed;
 
@@ -231,7 +257,9 @@ public static class M3Dialog
 			}
 
 			_disposed = true;
+			KeepDimBehind();
 			ImGui.EndPopup();
+			PopOpaque(previousOpacity);
 		}
 	}
 }
