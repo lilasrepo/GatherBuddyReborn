@@ -35,7 +35,7 @@ internal static class Loc
         => M3Localization.T(segments);
 
     public static void Update(IDalamudPluginInterface dalamud, M3Language setting)
-        => M3Localization.Load(typeof(Loc).Assembly, ResourcePrefix, setting, dalamud.UiLanguage);
+        => M3Localization.Load(typeof(Loc).Assembly, ResourcePrefix, setting, dalamud.UiLanguage is "zh" ? "tw" : dalamud.UiLanguage); // TC: Dalamud reports "zh" on a Traditional Chinese Windows when no language was chosen
 
     public static void Reset()
         => M3Localization.Reset();
